@@ -1,0 +1,8 @@
+{
+  "name": "Remix Akash Sync Agent - Delhi APP Aspirants Portal",
+  "description": "Free Delhi Assistant Public Prosecutor (APP) aspirant portal with criminal law strategy, anime mental models, live Google Sheet tracking, and instant NotebookLM unlock.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
