@@ -5,6 +5,8 @@ import { interleave } from '../lib/srs'
 import { haptic, tone, confetti } from '../lib/fx'
 import { celebrate } from '../components/Celebrate'
 import { Src } from '../components/ui'
+import { ListenButton } from '../components/ListenButton'
+import { stopSpeech } from '../lib/speech'
 import { GameFrame, Result } from './common'
 
 const PAIRS = 5
@@ -36,7 +38,7 @@ export default function MatchUp() {
       }
     } else { setMissed(m => m.includes(sel) ? m : [...m, sel]); setBad(id); haptic([50, 30, 50], p.settings.haptics); tone('wrong', p.settings.sound); setTimeout(() => setBad(null), 400) }
   }
-  const again = () => { setRound(r => r + 1); setDone([]); setMissed([]); setSel(null); setStart(Date.now()); setSecs(0) }
+  const again = () => { stopSpeech(); setRound(r => r + 1); setDone([]); setMissed([]); setSel(null); setStart(Date.now()); setSecs(0) }
   return <GameFrame title="Match-Up" sub="Pair each section with its number or limit. Misses come back sooner." right={<span className="tabular-nums font-semibold">{secs}s</span>}>
     {finished ? <Result big={`${secs}s`} line={missed.length ? `${missed.length} miss${missed.length > 1 ? 'es' : ''}. Those pairs are scheduled for review tomorrow.` : 'Perfect board. No misses.'}>
       <button className="btn-solid" onClick={again}>New board</button><a className="btn-ghost" href="#/games">All games</a></Result>
@@ -44,6 +46,6 @@ export default function MatchUp() {
         <div className="space-y-3">{set.left.map(t => <button key={t.id} disabled={done.includes(t.id)} onClick={() => setSel(t.id)} aria-pressed={sel === t.id} className={`opt min-h-20 flex-col !gap-1 ${done.includes(t.id) ? 'opt-right opacity-60' : sel === t.id ? '!border-brass ring-2 ring-brass/50' : ''}`}><span className="label text-brass-deep dark:text-brass !text-[10px]">{actName(t.act)}</span><span className="font-semibold text-sm">{t.section}</span></button>)}</div>
         <div className="space-y-3">{set.right.map(t => <button key={t.id} disabled={done.includes(t.id)} onClick={() => tapRight(t.id)} className={`opt min-h-20 items-center justify-center text-center font-display text-lg ${done.includes(t.id) ? 'opt-right opacity-60' : ''} ${bad === t.id ? 'shake opt-wrong' : ''}`}>{t.metric}</button>)}</div>
       </div>}
-    {done.length > 0 && <ul className="mt-5 space-y-2 text-sm">{done.map(id => { const t = THRESHOLDS.find(x => x.id === id)!; return <li key={id} className="card-surface p-3 rise"><strong>{t.section} · {t.metric}.</strong> {t.rule}</li> })}<li className="text-xs opacity-75"><Src href={INDIA_CODE}>Check each section in the Bare Act on India Code</Src></li></ul>}
+    {done.length > 0 && <ul className="mt-5 space-y-2 text-sm">{done.map(id => { const t = THRESHOLDS.find(x => x.id === id)!; return <li key={id} className="card-surface p-3 rise flex gap-2 items-start"><div className="flex-1"><strong>{t.section} · {t.metric}.</strong> {t.rule}</div><ListenButton compact id={`match-${id}`} text={`${t.section}. ${t.metric}. ${t.rule}. ${t.trap}`} /></li> })}<li className="text-xs opacity-75"><Src href={INDIA_CODE}>Check each section in the Bare Act on India Code</Src></li></ul>}
   </GameFrame>
 }
