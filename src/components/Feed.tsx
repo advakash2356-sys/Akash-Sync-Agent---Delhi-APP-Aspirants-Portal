@@ -32,12 +32,12 @@ export default function Feed() {
   return <div className="relative h-full">
     <div className="absolute top-3 inset-x-0 z-20 flex justify-center px-3 pointer-events-none"><div className="pointer-events-auto"><Hud /></div></div>
     <div ref={box} className="feed" onScroll={onScroll}>
-      {isNew && <section className="snap relative overflow-hidden bg-ink text-parchment grain flex items-end">
+      {isNew && <section className="snap relative overflow-x-hidden overflow-y-auto bg-ink text-parchment grain flex items-end">
         <picture><source srcSet="/hero.webp" type="image/webp" /><img src="/hero.jpg" alt="" fetchPriority="high" className="kenburns absolute inset-0 w-full h-full object-cover object-[70%_center] opacity-70" /></picture>
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
-        <div className="relative w-full max-w-xl mx-auto px-6 pb-12">
+        <div className="relative w-full max-w-xl mx-auto px-6 pb-10 pt-16">
           <p className="label text-brass rise">UPSC Delhi APP · Recruitment Test 9 Jan 2027</p>
-          <h1 className="font-display text-[13vw] sm:text-7xl leading-[.9] mt-3 rise">Law reels<br /><em className="text-brass font-light">that stick.</em></h1>
+          <h1 className="font-display text-[12vw] sm:text-7xl leading-[.9] mt-3 rise">Law reels<br /><em className="text-brass font-light">that stick.</em></h1>
           <p className="mt-4 text-parchment/85 rise">Swipe through 10-second cards on BNS, BNSS, BSA and the special Acts. Answer before you see it. Missed cards come back on a schedule until you remember them. No sign-up, and your progress stays on this device.</p>
           <div className="mt-5"><p className="label text-parchment/70 mb-2">Pick a look (optional, change it any time in You)</p><ThemePicker compact /></div>
           <button className="btn-solid mt-5 w-full sm:w-auto" onClick={() => next(0)}>Start the first card <ArrowDown size={18} aria-hidden /></button>
