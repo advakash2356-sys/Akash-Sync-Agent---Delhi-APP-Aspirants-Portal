@@ -11,8 +11,10 @@
 | TypeScript | Apache-2.0 | types |
 | oxlint | MIT | lint |
 | Vitest | MIT | unit tests |
+| Apache ECharts (echarts) | Apache-2.0 | progress charts, bundled and lazy-loaded (no CDN) |
+| @vercel/analytics | MIT | anonymous, cookieless page counts (same-origin script) |
 
-No GPL/AGPL code is used. No code from React Bits (Commons Clause) is used. The confetti, spaced-repetition scheduler, share image and service worker were written for this project.
+No GPL/AGPL code is used. No trademarked names, characters, logos or likenesses are used. All four themes (Courtroom Classic, Power-Up, Glam, Focus) are original. No code from React Bits (Commons Clause) is used. The confetti, spaced-repetition scheduler, share image and service worker were written for this project.
 
 Design patterns (frosted pill nav, bento grids) follow shadcn-ui/ui (MIT) and magicuidesign/magicui (MIT). They were re-implemented, and no source was copied.
 

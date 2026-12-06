@@ -5,7 +5,8 @@ import { useProgress } from '../lib/store'
 import { dueIds } from '../lib/srs'
 import { liveStreak, levelFromXP, xpForLevel } from '../lib/game'
 import { CardView } from './CardView'
-import { Disclaimer, Credit } from './ui'
+import { ThemePicker } from './ThemePicker'
+import { Disclaimer, Credit, Privacy } from './ui'
 
 export function Hud() {
   const { p } = useProgress()
@@ -38,8 +39,9 @@ export default function Feed() {
           <p className="label text-brass rise">UPSC Delhi APP · Recruitment Test 9 Jan 2027</p>
           <h1 className="font-display text-[13vw] sm:text-7xl leading-[.9] mt-3 rise">Law reels<br /><em className="text-brass font-light">that stick.</em></h1>
           <p className="mt-4 text-parchment/85 rise">Swipe through 10-second cards on BNS, BNSS, BSA and the special Acts. Answer before you see it. Missed cards come back on a schedule until you remember them. No sign-up, and your progress stays on this device.</p>
-          <button className="btn-solid mt-6 w-full sm:w-auto" onClick={() => next(0)}>Start the first card <ArrowDown size={18} aria-hidden /></button>
-          <Disclaimer className="mt-5 !text-parchment/70" /><p className="text-xs mt-2 text-parchment/70"><Credit /></p>
+          <div className="mt-5"><p className="label text-parchment/70 mb-2">Pick a look (optional, change it any time in You)</p><ThemePicker compact /></div>
+          <button className="btn-solid mt-5 w-full sm:w-auto" onClick={() => next(0)}>Start the first card <ArrowDown size={18} aria-hidden /></button>
+          <Privacy className="mt-5 text-parchment/85" /><Disclaimer className="mt-2 !text-parchment/70" /><p className="text-xs mt-2 text-parchment/70"><Credit /></p>
         </div>
       </section>}
       {deck.map((c, i) => <section key={c.key} className="snap flex flex-col items-center px-4 pt-16 pb-6 overflow-y-auto">

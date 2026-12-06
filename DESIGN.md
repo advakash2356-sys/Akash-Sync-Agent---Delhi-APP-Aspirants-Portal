@@ -1,4 +1,4 @@
-# DESIGN.md: Delhi APP Arena (Akash Sync Agent)
+# DESIGN.md: Akash Sync (Akash Sync Agent)
 
 ## Concept (3 lines)
 - **Subject:** a daily memory habit for advocates preparing for the UPSC Recruitment Test for Assistant Public Prosecutor, GNCTD (9 Jan 2027).
@@ -29,6 +29,9 @@
 - Rewards: XP with combo multipliers (×1.5 at 3, ×2 at 5, ×3 at 10), lucky cards (about 1 in 12, 2× XP), a daily chest after 5 cards (random 20–60 XP), and level-up confetti.
 - Return hooks: a streak with one freeze (earned back every 7 days), "X cards due", a weekly ring, an installable PWA, an opt-in reminder (Periodic Background Sync) and a calendar (.ics) fallback.
 - Guardrails: no fake urgency, no countdown pressure in the feed, no loss-framing copy, sound off by default, and a single "great session, take a break" prompt after about 20 minutes of use.
+
+## Themes
+Only CSS tokens, icons and animation intensity change (`data-theme` on `<html>`): **Courtroom Classic** (default, ink and brass), **Power-Up** (navy with electric-cyan glow), **Glam** (plum and pastel pink with sparkle on lucky cards) and **Focus** (grey and sage, no animations or confetti). Offered once on the welcome card and changeable in You. All original, with no trademarked names or likenesses.
 
 ## Accessibility and performance
 WCAG AA contrast in both themes, a brass focus ring, Escape closes dialogs and returns focus, 44px touch targets, `prefers-reduced-motion` turns off every animation and the confetti, and `lang="en-IN"`. Routes are code-split; the 3D/WebGL scenes from the old scaffold were removed, which keeps the first load small.

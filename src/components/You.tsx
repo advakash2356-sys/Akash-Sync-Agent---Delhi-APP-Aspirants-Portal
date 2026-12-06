@@ -4,8 +4,10 @@ import { useProgress } from '../lib/store'
 import { getKey, setKey } from '../lib/gemini'
 import { canInstall, install, INSTALL_EVENT, enableReminder, disableReminder, downloadICS } from '../lib/pwa'
 import { SOURCES } from '../content'
-import { Disclaimer, Credit, Src } from './ui'
+import { Disclaimer, Credit, Src, Privacy } from './ui'
 import { emit } from './Celebrate'
+import { ExamUpdates } from './ExamUpdates'
+import { ThemePicker } from './ThemePicker'
 
 const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => <button role="switch" aria-checked={on} aria-label={label} onClick={() => set(!on)} className={`w-12 h-7 rounded-full p-1 transition ${on ? 'bg-brass' : 'bg-ink/20 dark:bg-parchment/20'}`}><span className={`block w-5 h-5 rounded-full bg-white shadow transition ${on ? 'translate-x-5' : ''}`} /></button>
 
@@ -24,12 +26,13 @@ export default function You() {
     else emit({ type: 'toast', text: r === 'denied' ? 'Notifications are blocked for this site.' : 'This browser cannot schedule reminders. Use the calendar reminder below.' })
   }
   return <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
-    <div><p className="label text-brass-deep dark:text-brass">You</p><h1 className="font-display text-4xl">Settings</h1><p className="text-sm opacity-80 mt-1">No account needed. Your progress is saved only in this browser.</p></div>
+    <div><p className="label text-brass-deep dark:text-brass">You</p><h1 className="font-display text-4xl">Settings</h1><p className="text-sm opacity-80 mt-1">No account needed.</p><Privacy className="mt-2 text-sm" /></div>
+    <div className="card-surface p-5"><p className="font-semibold mb-3">Look</p><ThemePicker /></div>
     <div className="card-surface px-5">
       <Row I={Moon} t="Dark mode"><Toggle on={s.dark} set={v => set('dark', v)} label="Dark mode" /></Row>
       <Row I={Volume2} t="Sound effects" d="Off by default."><Toggle on={s.sound} set={v => set('sound', v)} label="Sound effects" /></Row>
       <Row I={Smartphone} t="Vibration" d="A short buzz on answers, on phones that support it."><Toggle on={s.haptics} set={v => set('haptics', v)} label="Vibration" /></Row>
-      <Row I={Bell} t="Daily reminder" d="Opt-in. Works in the installed app on Chrome and Android. Skipped on days you have already studied."><Toggle on={s.reminder} set={reminder} label="Daily reminder" /></Row>
+      <Row I={Bell} t="Daily reminder" d="Opt-in and local: the installed app on Chrome/Android checks on its own. No push server, nothing stored about you. Skipped on days you have already studied."><Toggle on={s.reminder} set={reminder} label="Daily reminder" /></Row>
       <Row I={Bell} t="Calendar reminder" d="Works on any phone: adds a daily 7 PM event to your own calendar."><button className="btn-ghost text-sm min-h-9 px-4" onClick={() => downloadICS()}>Add</button></Row>
       {installable && <Row I={Download} t="Install the app" d="Opens straight into the feed and works offline."><button className="btn-solid text-sm min-h-9 px-4" onClick={async () => { await install(); setInstallable(false) }}>Install</button></Row>}
     </div>
@@ -42,6 +45,8 @@ export default function You() {
         {getKey() && <button type="button" className="btn-ghost" onClick={() => { setKey(''); setK(''); setSaved(false) }}>Remove</button>}
       </form>
     </div>
+    <ExamUpdates />
+    <div className="card-surface p-5 flex flex-wrap gap-2"><a className="btn-solid text-sm" href="#/progress">My progress, export and import</a><a className="btn-ghost text-sm" href="#/privacy">Privacy notice</a></div>
     <div className="card-surface p-5 text-sm space-y-2"><p className="font-semibold flex items-center gap-2"><ShieldCheck size={18} className="text-brass" aria-hidden />Official sources</p><ul className="space-y-1.5">{SOURCES.map(x => <li key={x.u}><Src href={x.u}>{x.t}</Src></li>)}</ul></div>
     <div className="card-surface p-5"><button className="btn-ghost text-sm text-miss" onClick={() => { if (confirm('Reset all progress on this device? This cannot be undone.')) reset() }}><Trash2 size={16} aria-hidden />Reset my progress</button></div>
     <Disclaimer /><p className="text-xs opacity-75"><Credit /></p>

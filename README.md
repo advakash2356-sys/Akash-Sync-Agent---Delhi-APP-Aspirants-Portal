@@ -1,4 +1,4 @@
-# Delhi APP Arena by Akash Sync Agent
+# Akash Sync: Delhi APP law reels (made by Akash Sync Agent)
 
 Free daily law reels and memory games for the **UPSC Recruitment Test for Assistant Public Prosecutor, Directorate of Prosecution, GNCTD** (Advt. No. 11/2026, 140 posts; test on 9 Jan 2027, per UPSC's Addendum Notice of 28 Oct 2026).
 
@@ -12,7 +12,11 @@ This app merges the earlier AI Studio portal and Delhi-APP-Exam-Prep into one.
 - **Games:** Match-Up (memory pairs), Speed Recall (60 s), Spot the Wrong Provision (true/false), Daily Boss (weak topics, UPSC ⅓ marking), Mock Paper (timed, ⅓ negative marking).
 - **Syllabus:** the 15 Acts from the UPSC addendum with tick-off, unit notes, Listen (browser text-to-speech) and a filterable threshold matrix.
 - **Motivation:** XP, levels, combos, lucky cards, a daily chest, a streak with one freeze, badges, a weekly ring, a shareable streak image (no personal data) and a gentle break prompt after about 20 minutes.
+- **My Progress:** XP, level, streaks, accuracy per Act, weak topics, mastered and due cards, a 14-day chart (ECharts), and export/import of progress as a JSON file (validated).
+- **Themes:** Courtroom Classic, Power-Up, Glam and Focus (calm, no particles). Saved locally, with the same content and progress.
 - **PWA:** installable and offline after the first visit, with an opt-in daily reminder or a calendar (.ics) reminder.
+- **Privacy:** No account, no cookies. We count anonymous visits (Vercel Web Analytics, cookieless, screen names only) to improve the app; your progress stays on your device. No login, no Google Sheet sync, no server storage of progress, no push subscriptions. See `#/privacy`.
+- **Optional exam-update emails (off by default):** email only, unticked consent box, double opt-in through Buttondown, and one-click unsubscribe that deletes the record. Enable by setting `EXAM_UPDATES_ENABLED=true`, `BUTTONDOWN_API_KEY`, `VITE_EXAM_UPDATES=on` and `VITE_PRIVACY_CONTACT` in Vercel (see `.env.example`).
 - **No account, no server.** Progress lives in the browser's localStorage. "Explain deeper" uses the student's **own** Gemini key, stored only in their browser and sent only to Google.
 
 ## Develop
@@ -23,6 +27,6 @@ npm test         # unit tests (spaced repetition, streak, XP)
 npm run lint
 npm run build
 ```
-Static site: Vercel serves `dist/`. Security headers and the CSP are in `vercel.json`. No environment variables are needed.
+Static site: Vercel serves `dist/`. Security headers and the CSP are in `vercel.json`. No environment variables are needed for the core app.
 
-Built by **Akash Sync Agent**.
+Made by **Akash Sync Agent**.

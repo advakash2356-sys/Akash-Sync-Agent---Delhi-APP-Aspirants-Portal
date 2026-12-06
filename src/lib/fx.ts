@@ -18,12 +18,13 @@ export function tone(kind: 'right' | 'wrong' | 'level' | 'chest', on: boolean) {
 }
 
 export function confetti(amount = 120, origin?: { x: number; y: number }) {
-  if (reducedMotion()) return
+  const theme = document.documentElement.dataset.theme
+  if (reducedMotion() || theme === 'focus') return
   const c = document.createElement('canvas'); const dpr = Math.min(2, devicePixelRatio || 1)
   c.width = innerWidth * dpr; c.height = innerHeight * dpr
   Object.assign(c.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '90' })
   c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c)
-  const ctx = c.getContext('2d')!; const colors = ['#d4a24c', '#f4eee2', '#34d399', '#f59e0b', '#fb7185']
+  const ctx = c.getContext('2d')!; const colors = theme === 'glam' ? ['#f9a8d4', '#fdf0f6', '#c4b5fd', '#fbcfe8', '#fde68a'] : theme === 'power' ? ['#38bdf8', '#e8f1ff', '#facc15', '#818cf8', '#34d399'] : ['#d4a24c', '#f4eee2', '#34d399', '#f59e0b', '#fb7185']
   const ox = (origin?.x ?? innerWidth / 2) * dpr, oy = (origin?.y ?? innerHeight / 3) * dpr
   const ps = Array.from({ length: amount }, () => ({ x: ox, y: oy, vx: (Math.random() - 0.5) * 14 * dpr, vy: (Math.random() * -12 - 4) * dpr, r: Math.random() * 6 + 3, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.4, col: colors[(Math.random() * colors.length) | 0] }))
   let frame = 0
