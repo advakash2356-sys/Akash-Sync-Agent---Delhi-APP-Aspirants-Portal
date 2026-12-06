@@ -1,0 +1,50 @@
+import { useRef, useState, useCallback, useEffect } from 'react'
+import { ArrowDown, Flame, Snowflake, Layers } from 'lucide-react'
+import { buildFeed, type Card } from '../lib/deck'
+import { useProgress } from '../lib/store'
+import { dueIds } from '../lib/srs'
+import { liveStreak, levelFromXP, xpForLevel } from '../lib/game'
+import { CardView } from './CardView'
+import { Disclaimer, Credit } from './ui'
+
+export function Hud() {
+  const { p } = useProgress()
+  const lvl = levelFromXP(p.xp), lo = xpForLevel(lvl), hi = xpForLevel(lvl + 1)
+  const due = dueIds(p.srs).length
+  return <div className="flex items-center gap-2 text-sm">
+    <span className="glass rounded-full px-3 py-1.5 flex items-center gap-1.5 font-semibold" title="Daily streak"><Flame size={15} className="text-brass" aria-hidden />{liveStreak(p.streak)}<span className="sr-only">day streak</span>{p.streak.freezes > 0 && <Snowflake size={13} className="text-sky-400" aria-label="1 streak freeze ready" />}</span>
+    <span className="glass rounded-full px-3 py-1.5 flex items-center gap-2 font-semibold" title={`${p.xp} XP`}>Lv {lvl}<span className="w-14 h-1.5 rounded-full bg-ink/15 dark:bg-parchment/15 overflow-hidden" aria-hidden><span className="block h-full bg-brass" style={{ width: `${((p.xp - lo) / (hi - lo)) * 100}%` }} /></span></span>
+    {due > 0 && <a href="#/today" className="glass rounded-full px-3 py-1.5 flex items-center gap-1.5 font-semibold"><Layers size={14} className="text-brass" aria-hidden />{due} due</a>}
+  </div>
+}
+
+export default function Feed() {
+  const { p } = useProgress()
+  // Deck is built once per visit from the schedule, then extended as the learner scrolls.
+  const first = useRef(p.srs)
+  const [deck, setDeck] = useState<(Card & { key: string })[]>(() => buildFeed(first.current).map(c => ({ ...c, key: c.id })))
+  const box = useRef<HTMLDivElement>(null)
+  const next = useCallback((i: number) => { const el = box.current?.children[i + 1] as HTMLElement | undefined; el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [])
+  const onScroll = () => { const el = box.current; if (el && el.scrollTop + el.clientHeight * 3 > el.scrollHeight) setDeck(d => d.length > 400 ? d : [...d, ...buildFeed(p.srs, Date.now(), Date.now()).map(c => ({ ...c, key: `${c.id}-${d.length}` }))]) }
+  useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.key === 'j' || e.key === 'PageDown') && box.current) { box.current.scrollBy({ top: box.current.clientHeight }); e.preventDefault() } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [])
+  const isNew = useRef(p.answered === 0).current
+  return <div className="relative h-full">
+    <div className="absolute top-3 inset-x-0 z-20 flex justify-center px-3 pointer-events-none"><div className="pointer-events-auto"><Hud /></div></div>
+    <div ref={box} className="feed" onScroll={onScroll}>
+      {isNew && <section className="snap relative overflow-hidden bg-ink text-parchment grain flex items-end">
+        <picture><source srcSet="/hero.webp" type="image/webp" /><img src="/hero.jpg" alt="" fetchPriority="high" className="kenburns absolute inset-0 w-full h-full object-cover object-[70%_center] opacity-70" /></picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
+        <div className="relative w-full max-w-xl mx-auto px-6 pb-12">
+          <p className="label text-brass rise">UPSC Delhi APP · Recruitment Test 9 Jan 2027</p>
+          <h1 className="font-display text-[13vw] sm:text-7xl leading-[.9] mt-3 rise">Law reels<br /><em className="text-brass font-light">that stick.</em></h1>
+          <p className="mt-4 text-parchment/85 rise">Swipe through 10-second cards on BNS, BNSS, BSA and the special Acts. Answer before you see it. Missed cards come back on a schedule until you remember them. No sign-up, and your progress stays on this device.</p>
+          <button className="btn-solid mt-6 w-full sm:w-auto" onClick={() => next(0)}>Start the first card <ArrowDown size={18} aria-hidden /></button>
+          <Disclaimer className="mt-5 !text-parchment/70" /><p className="text-xs mt-2 text-parchment/70"><Credit /></p>
+        </div>
+      </section>}
+      {deck.map((c, i) => <section key={c.key} className="snap flex flex-col items-center px-4 pt-16 pb-6 overflow-y-auto">
+        <CardView card={c} onNext={() => next(i + (isNew ? 1 : 0))} />
+      </section>)}
+    </div>
+  </div>
+}
