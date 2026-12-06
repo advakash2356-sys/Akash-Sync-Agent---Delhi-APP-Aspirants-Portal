@@ -54,7 +54,7 @@ describe('strict syllabus audit (UPSC addendum, 15 heads)', () => {
     for (const x of [...QUESTIONS, ...THRESHOLDS, ...MAPPINGS, ...FACTS, ...UNITS, ...ACTS]) expect(own(x), (x as { id: string }).id).not.toMatch(banned)
   })
   it('keeps the audited counts', () => {
-    expect([ACTS.length, QUESTIONS.length, THRESHOLDS.length, MAPPINGS.length, FACTS.length, UNITS.length]).toEqual([15, 61, 14, 18, 27, 8])
+    expect([ACTS.length, QUESTIONS.length, THRESHOLDS.length, MAPPINGS.length, FACTS.length, UNITS.length]).toEqual([15, 206, 40, 18, 131, 26])
   })
   it('every syllabus Act links to its own India Code page', () => {
     for (const id of SYLLABUS) expect(ACT_SOURCES[id], id).toMatch(/^https:\/\/www\.indiacode\.nic\.in\/handle\/123456789\/\d+$/)
