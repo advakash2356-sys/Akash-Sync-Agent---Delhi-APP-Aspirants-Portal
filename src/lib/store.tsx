@@ -23,7 +23,7 @@ export function parseBackup(text: string): Progress | string {
   if (text.length > 2_000_000) return 'That file is too large to be a progress backup.'
   let j: unknown; try { j = JSON.parse(text) } catch { return 'That file is not valid JSON.' }
   const o = (j && typeof j === 'object' && 'progress' in (j as object) ? (j as { progress: unknown }).progress : j) as Record<string, unknown>
-  if (!o || o.v !== 1) return 'This is not an Akash Sync progress backup.'
+  if (!o || o.v !== 1) return 'This is not a LexUp progress backup.'
   const num = (x: unknown, d = 0) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : d)
   const isDay = (k: string) => /^\d{4}-\d{2}-\d{2}$/.test(k)
   const f = fresh(); const srs: Progress['srs'] = {}
@@ -37,7 +37,7 @@ export function parseBackup(text: string): Progress | string {
     week: rec(o.week, v => num(v)), days: rec(o.days, v => ({ n: num((v as Record<string, unknown>).n), c: num((v as Record<string, unknown>).c), xp: num((v as Record<string, unknown>).xp) })),
     settings: { sound: bool(st.sound, false), haptics: bool(st.haptics, true), dark: bool(st.dark, true), reminder: false, theme: THEMES.includes(st.theme as Theme) ? st.theme as Theme : 'classic', autoRead: bool(st.autoRead, false), voiceName: typeof st.voiceName === 'string' && st.voiceName.length < 80 ? st.voiceName : '', speechRate: typeof st.speechRate === 'number' ? Math.min(1.2, Math.max(0.8, st.speechRate)) : 1 } }
 }
-export const exportBackup = (p: Progress) => JSON.stringify({ app: 'akash-sync-delhi-app', exported: new Date().toISOString(), progress: p }, null, 1)
+export const exportBackup = (p: Progress) => JSON.stringify({ app: 'lexup', exported: new Date().toISOString(), progress: p }, null, 1)
 
 export type AnswerResult = { xp: number; levelUp: number | null; badges: string[]; goalHit: boolean; usedFreeze: boolean; combo: number }
 type Ctx = {

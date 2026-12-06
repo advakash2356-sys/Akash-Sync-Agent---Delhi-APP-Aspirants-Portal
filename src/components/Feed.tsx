@@ -43,9 +43,9 @@ export default function Feed() {
         <picture><source srcSet="/hero.webp" type="image/webp" /><img src="/hero.jpg" alt="" fetchPriority="high" className="kenburns absolute inset-0 w-full h-full object-cover object-[70%_center] opacity-70" /></picture>
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
         <div className="relative w-full max-w-xl mx-auto px-6 pb-10 pt-16">
-          <p className="label text-brass rise">UPSC Delhi APP · Recruitment Test 9 Jan 2027</p>
+          <p className="label text-brass rise">LexUp · UPSC Delhi APP · 9 Jan 2027</p>
           <h1 className="font-display text-[12vw] sm:text-7xl leading-[.9] mt-3 rise">Law reels<br /><em className="text-brass font-light">that stick.</em></h1>
-          <p className="mt-4 text-parchment/85 rise">Swipe through 10-second cards on BNS, BNSS, BSA and the special Acts. Answer before you see it. Missed cards come back on a schedule until you remember them. No sign-up, and your progress stays on this device.</p>
+          <p className="mt-4 text-parchment/85 rise">Level up for the Delhi APP exam. Swipe through 10-second cards on BNS, BNSS, BSA and the special Acts. Answer before you see it. Missed cards come back on a schedule until you remember them. No sign-up, and your progress stays on this device.</p>
           <div className="mt-5"><p className="label text-parchment/70 mb-2">Pick a look (optional, change it any time in You)</p><ThemePicker compact /></div>
           <button className="btn-solid mt-5 w-full sm:w-auto" onClick={() => next(0)}>Start the first card <ArrowDown size={18} aria-hidden /></button>
           <Privacy className="mt-5 text-parchment/85" /><Disclaimer className="mt-2 !text-parchment/70" /><p className="text-xs mt-2 text-parchment/70"><Credit /></p>

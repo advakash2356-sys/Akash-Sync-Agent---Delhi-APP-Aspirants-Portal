@@ -4,7 +4,7 @@ export async function shareCard(d: { streak: number; level: number; xp: number; 
   await document.fonts?.ready
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b1713'); g.addColorStop(1, '#0f0d0b'); x.fillStyle = g; x.fillRect(0, 0, W, H)
   x.strokeStyle = 'rgba(212,162,76,.5)'; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96)
-  x.fillStyle = '#d4a24c'; x.font = '600 34px "Inter Variable", sans-serif'; x.fillText('AKASH SYNC · DELHI APP LAW REELS', 100, 160)
+  x.fillStyle = '#d4a24c'; x.font = '600 34px "Inter Variable", sans-serif'; x.fillText('LEXUP · LEVEL UP FOR THE DELHI APP EXAM', 100, 160)
   x.fillStyle = '#f4eee2'; x.font = '500 300px "Fraunces Variable", serif'; x.fillText(String(d.streak), 100, 520)
   x.font = 'italic 300 84px "Fraunces Variable", serif'; x.fillStyle = '#d4a24c'; x.fillText(d.streak === 1 ? 'day streak' : 'day streak', 100, 630)
   const rows: [string, string][] = [['Level', String(d.level)], ['XP', d.xp.toLocaleString('en-IN')], ['Cards mastered', String(d.mastered)], ['Best combo', String(d.best)]]

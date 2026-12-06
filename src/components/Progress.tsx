@@ -47,7 +47,7 @@ export default function Progress() {
     yAxis: { type: 'category', data: acts.map(x => x.a.short), axisLabel: { color: fg }, inverse: true },
     series: [{ type: 'bar', data: acts.map(x => ({ value: x.pct ?? 0, itemStyle: { color: x.pct === null ? grid : x.pct >= 70 ? '#34d399' : x.pct >= 40 ? '#d4a24c' : '#fb7185' } })), barMaxWidth: 14 }],
   }), [p.srs, fg, grid]) // eslint-disable-line
-  const doExport = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportBackup(p)], { type: 'application/json' })); a.download = `akash-sync-progress-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }
+  const doExport = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportBackup(p)], { type: 'application/json' })); a.download = `lexup-progress-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }
   const doImport = async (f: File) => {
     const r = parseBackup(await f.text())
     if (typeof r === 'string') { setMsg(r); return }

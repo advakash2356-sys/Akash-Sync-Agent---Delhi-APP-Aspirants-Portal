@@ -1,4 +1,4 @@
-# DESIGN.md: Akash Sync (Akash Sync Agent)
+# DESIGN.md: LexUp (made by Akash Sync Agent)
 
 ## Concept (3 lines)
 - **Subject:** a daily memory habit for advocates preparing for the UPSC Recruitment Test for Assistant Public Prosecutor, GNCTD (9 Jan 2027).
