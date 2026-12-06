@@ -6,14 +6,14 @@ export const DAILY_GOAL = 5
 export type Day = { n: number; c: number; xp: number }
 export type Theme = 'classic' | 'power' | 'glam' | 'focus'
 export const THEMES: Theme[] = ['classic', 'power', 'glam', 'focus']
-export type Settings = { sound: boolean; haptics: boolean; dark: boolean; reminder: boolean; theme: Theme }
+export type Settings = { sound: boolean; haptics: boolean; dark: boolean; reminder: boolean; theme: Theme; autoRead: boolean; voiceName: string; speechRate: number }
 export type Progress = {
   v: 1; xp: number; srs: SrsMap; streak: Streak; answered: number; correct: number; combo: number; bestCombo: number
   bossWins: number; bossDay: string | null; perfectMatch: number; acts: string[]; badges: string[]
   daily: { day: string; count: number; chest: boolean }; week: Record<string, number>; days: Record<string, Day>; best: Record<string, number>; syllabus: string[]; settings: Settings
 }
 const KEY = 'asa-delhi-app-progress-v1'
-const fresh = (): Progress => ({ v: 1, xp: 0, srs: {}, streak: { count: 0, best: 0, lastDay: null, freezes: 1 }, answered: 0, correct: 0, combo: 0, bestCombo: 0, bossWins: 0, bossDay: null, perfectMatch: 0, acts: [], badges: [], daily: { day: dayKey(), count: 0, chest: false }, week: {}, days: {}, best: {}, syllabus: [], settings: { sound: false, haptics: true, dark: true, reminder: false, theme: 'classic' } })
+const fresh = (): Progress => ({ v: 1, xp: 0, srs: {}, streak: { count: 0, best: 0, lastDay: null, freezes: 1 }, answered: 0, correct: 0, combo: 0, bestCombo: 0, bossWins: 0, bossDay: null, perfectMatch: 0, acts: [], badges: [], daily: { day: dayKey(), count: 0, chest: false }, week: {}, days: {}, best: {}, syllabus: [], settings: { sound: false, haptics: true, dark: true, reminder: false, theme: 'classic', autoRead: false, voiceName: '', speechRate: 1 } })
 function load(): Progress { try { const s = localStorage.getItem(KEY); if (s) { const p = JSON.parse(s); if (p?.v === 1) return { ...fresh(), ...p, settings: { ...fresh().settings, ...p.settings } } } } catch { /* fall through */ } return fresh() }
 
 const bump = (d: Day | undefined, n: number, c: number, xp: number): Day => ({ n: (d?.n ?? 0) + n, c: (d?.c ?? 0) + c, xp: (d?.xp ?? 0) + xp })
@@ -35,7 +35,7 @@ export function parseBackup(text: string): Progress | string {
   return { ...f, xp: num(o.xp), srs, answered: num(o.answered), correct: num(o.correct), combo: 0, bestCombo: num(o.bestCombo), bossWins: num(o.bossWins), perfectMatch: num(o.perfectMatch), acts: strs(o.acts), badges: strs(o.badges), syllabus: strs(o.syllabus), best: { match: num((o.best as Record<string, unknown>)?.match, 999), speed: num((o.best as Record<string, unknown>)?.speed) },
     streak: { count: num(s.count), best: num(s.best), lastDay: typeof s.lastDay === 'string' && isDay(s.lastDay) ? s.lastDay : null, freezes: Math.min(1, num(s.freezes, 1)) },
     week: rec(o.week, v => num(v)), days: rec(o.days, v => ({ n: num((v as Record<string, unknown>).n), c: num((v as Record<string, unknown>).c), xp: num((v as Record<string, unknown>).xp) })),
-    settings: { sound: bool(st.sound, false), haptics: bool(st.haptics, true), dark: bool(st.dark, true), reminder: false, theme: THEMES.includes(st.theme as Theme) ? st.theme as Theme : 'classic' } }
+    settings: { sound: bool(st.sound, false), haptics: bool(st.haptics, true), dark: bool(st.dark, true), reminder: false, theme: THEMES.includes(st.theme as Theme) ? st.theme as Theme : 'classic', autoRead: bool(st.autoRead, false), voiceName: typeof st.voiceName === 'string' && st.voiceName.length < 80 ? st.voiceName : '', speechRate: typeof st.speechRate === 'number' ? Math.min(1.2, Math.max(0.8, st.speechRate)) : 1 } }
 }
 export const exportBackup = (p: Progress) => JSON.stringify({ app: 'akash-sync-delhi-app', exported: new Date().toISOString(), progress: p }, null, 1)
 

@@ -14,6 +14,7 @@ This app merges the earlier AI Studio portal and Delhi-APP-Exam-Prep into one.
 - **Motivation:** XP, levels, combos, lucky cards, a daily chest, a streak with one freeze, badges, a weekly ring, a shareable streak image (no personal data) and a gentle break prompt after about 20 minutes.
 - **My Progress:** XP, level, streaks, accuracy per Act, weak topics, mastered and due cards, a 14-day chart (ECharts), and export/import of progress as a JSON file (validated).
 - **Themes:** Courtroom Classic, Power-Up, Glam and Focus (calm, no particles). Saved locally, with the same content and progress.
+- **Read-aloud:** a speaker on every card, game prompt, mock question and syllabus note, using the browser's own voice (Web Speech API). Optional auto-read, a voice picker and 0.8–1.2× speed live in Settings. Hidden if the browser has no speech.
 - **PWA:** installable and offline after the first visit, with an opt-in daily reminder or a calendar (.ics) reminder.
 - **Privacy:** No account, no cookies. We count anonymous visits (Vercel Web Analytics, cookieless, screen names only) to improve the app; your progress stays on your device. No login, no Google Sheet sync, no server storage of progress, no push subscriptions. See `#/privacy`.
 - **Optional exam-update emails (off by default):** email only, unticked consent box, double opt-in through Buttondown, and one-click unsubscribe that deletes the record. Enable by setting `EXAM_UPDATES_ENABLED=true`, `BUTTONDOWN_API_KEY`, `VITE_EXAM_UPDATES=on` and `VITE_PRIVACY_CONTACT` in Vercel (see `.env.example`).

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Check, Volume2, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown } from 'lucide-react'
 import { ACTS, UNITS, THRESHOLDS, SOURCES, EXAM, INDIA_CODE, actName } from '../content'
 import { useProgress } from '../lib/store'
-import { speak } from './CardView'
 import { Ring, Src } from './ui'
+import { ListenButton } from './ListenButton'
 
 export default function Syllabus() {
   const { p, update } = useProgress()
@@ -26,7 +26,7 @@ export default function Syllabus() {
           {units.length > 0 ? <button className="btn-ghost text-sm min-h-9 px-3" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : a.id)}>{units.length} note{units.length > 1 ? 's' : ''}<ChevronDown size={14} className={isOpen ? 'rotate-180' : ''} aria-hidden /></button> : <span className="text-xs opacity-60">Notes coming</span>}
         </div>
         {isOpen && <div className="border-t border-ink/10 dark:border-parchment/10 p-4 sm:p-5 space-y-6">{units.map(u => <div key={u.id}>
-          <div className="flex items-start gap-3"><h3 className="font-display text-2xl flex-1">{u.title}</h3><button className="btn-ghost text-sm min-h-9 px-3" onClick={() => speak(u.listen)}><Volume2 size={15} aria-hidden />Listen</button></div>
+          <div className="flex items-start gap-3"><h3 className="font-display text-2xl flex-1">{u.title}</h3><ListenButton id={`unit-${u.id}`} text={[u.title, u.overview, ...u.keySections.flatMap(k => [k.section, k.title, ...k.ingredients]), 'Numbers to memorise.', ...u.thresholds, `Prosecution tip: ${u.tip}`, u.listen].join(' ')} /></div>
           <p className="mt-2 opacity-85 leading-relaxed">{u.overview}</p>
           <div className="mt-3 grid sm:grid-cols-2 gap-3">{u.keySections.map(k => <div key={k.section} className="rounded-2xl bg-ink/5 dark:bg-parchment/5 p-4"><p className="label text-brass-deep dark:text-brass">{k.section}</p><p className="font-semibold mt-1">{k.title}</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4 opacity-90">{k.ingredients.map(x => <li key={x}>{x}</li>)}</ul>{k.punishment && <p className="text-xs mt-2 opacity-75">{k.punishment}</p>}</div>)}</div>
           <p className="label mt-4 opacity-75">Numbers to memorise</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4">{u.thresholds.map(x => <li key={x}>{x}</li>)}</ul>

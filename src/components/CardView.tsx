@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Check, X, Sparkles, Eye, ChevronDown, Lightbulb, AlertTriangle, Volume2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Check, X, Sparkles, Eye, ChevronDown, Lightbulb, AlertTriangle } from 'lucide-react'
 import type { Card } from '../lib/deck'
 import { actName } from '../content'
 import { useProgress } from '../lib/store'
@@ -7,16 +7,27 @@ import { celebrate } from './Celebrate'
 import { haptic, tone } from '../lib/fx'
 import { explainDeeper, getKey } from '../lib/gemini'
 import { Src } from './ui'
+import { ListenButton, useSpeech } from './ListenButton'
+import { readOptions } from '../lib/speech'
 
-export const speak = (t: string) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = 1; speechSynthesis.speak(u) } catch { /* no TTS */ } }
-
-export function CardView({ card, onNext, onResult, compact = false }: { card: Card; onNext?: () => void; onResult?: (correct: boolean) => void; compact?: boolean }) {
+export function CardView({ card, onNext, onResult, compact = false, listenId }: { card: Card; onNext?: () => void; onResult?: (correct: boolean) => void; compact?: boolean; listenId?: string }) {
   const { p, answer } = useProgress()
+  const { autoRead, supported, speak } = useSpeech()
   const [picked, setPicked] = useState<number | null>(null)
   const [shown, setShown] = useState(false)
   const [fx, setFx] = useState<'' | 'pop' | 'shake'>('')
   const [deep, setDeep] = useState<{ busy: boolean; text?: string; err?: string }>({ busy: false })
   const done = picked !== null
+  const lid = listenId ?? card.id
+  const promptText = card.options ? `${card.prompt}. ${readOptions(card.options)}` : card.prompt
+  const afterText = card.kind === 'rule'
+    ? [card.reveal, card.explain, card.hook && `Memory hook: ${card.hook}`, card.trap && `Watch for: ${card.trap}`].filter(Boolean).join('. ')
+    : [`${picked === card.answer ? 'Correct.' : 'Not quite.'}`, card.explain, card.hook && `Memory hook: ${card.hook}`, card.trap && `Watch for: ${card.trap}`, card.ref && `Reference: ${card.ref}`].filter(Boolean).join(' ')
+  useEffect(() => {
+    if (!autoRead || !supported) return
+    speak(done ? afterText : promptText, `${lid}-${done ? 'a' : 'q'}`)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lid, done, autoRead, supported])
   const grade = (correct: boolean) => {
     const r = answer(card.id, card.act, correct, { lucky: card.lucky })
     setFx(correct ? 'pop' : 'shake'); celebrate(r, card.lucky); onResult?.(correct)
@@ -33,7 +44,8 @@ export function CardView({ card, onNext, onResult, compact = false }: { card: Ca
   return <article className={`card-surface relative w-full max-w-xl my-auto p-5 sm:p-7 ${card.lucky ? 'lucky border-brass!' : ''} ${fx}`} aria-label={`${card.label} card`}>
     <div className="flex items-center gap-2 flex-wrap">
       <span className="label text-brass-deep dark:text-brass">{actName(card.act)}</span><span className="text-xs opacity-60">· {card.label}</span>
-      {card.lucky && <span className="ml-auto text-xs font-bold rounded-full bg-brass text-ink px-2.5 py-0.5">Lucky card · 2× XP</span>}
+      {card.lucky && <span className="text-xs font-bold rounded-full bg-brass text-ink px-2.5 py-0.5">Lucky card · 2× XP</span>}
+      <ListenButton className="ml-auto" compact text={promptText} id={`${lid}-q`} label="Listen to the question" />
     </div>
     <h2 className={`mt-3 font-medium leading-snug ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>{card.prompt}</h2>
     {card.options && <div className="mt-4 grid gap-2" role="group" aria-label="Choose an answer">{card.options.map((o, i) => {
@@ -51,7 +63,7 @@ export function CardView({ card, onNext, onResult, compact = false }: { card: Ca
       {card.trap && <p className="flex gap-2"><AlertTriangle size={16} className="text-miss shrink-0 mt-0.5" aria-hidden /><span><strong>Watch for:</strong> {card.trap}</span></p>}
       <p className="text-xs opacity-75">Ref: {card.ref} · <Src href={card.source}>Check the Bare Act on India Code</Src></p>
       <div className="flex flex-wrap gap-2">
-        <button className="btn-ghost text-sm min-h-10 px-4" onClick={() => speak(`${card.prompt}. ${card.kind === 'rule' ? card.reveal : card.explain}`)}><Volume2 size={15} aria-hidden />Listen</button>
+        <ListenButton text={afterText} id={`${lid}-a`} label="Listen to the answer" />
         {getKey() ? <button className="btn-ghost text-sm min-h-10 px-4" disabled={deep.busy} onClick={askDeep}><Sparkles size={15} aria-hidden />{deep.busy ? 'Thinking…' : 'Explain deeper'}</button>
           : <a href="#/you" className="btn-ghost text-sm min-h-10 px-4"><Sparkles size={15} aria-hidden />Add your Gemini key for deeper explanations</a>}
         {onNext && <button className="btn-solid text-sm min-h-10 px-4 ml-auto" onClick={onNext}>Next <ChevronDown size={15} aria-hidden /></button>}

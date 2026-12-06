@@ -7,6 +7,7 @@ import { liveStreak, levelFromXP, xpForLevel } from '../lib/game'
 import { CardView } from './CardView'
 import { ThemePicker } from './ThemePicker'
 import { Disclaimer, Credit, Privacy } from './ui'
+import { stopSpeech } from '../lib/speech'
 
 export function Hud() {
   const { p } = useProgress()
@@ -25,8 +26,14 @@ export default function Feed() {
   const first = useRef(p.srs)
   const [deck, setDeck] = useState<(Card & { key: string })[]>(() => buildFeed(first.current).map(c => ({ ...c, key: c.id })))
   const box = useRef<HTMLDivElement>(null)
-  const next = useCallback((i: number) => { const el = box.current?.children[i + 1] as HTMLElement | undefined; el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [])
-  const onScroll = () => { const el = box.current; if (el && el.scrollTop + el.clientHeight * 3 > el.scrollHeight) setDeck(d => d.length > 400 ? d : [...d, ...buildFeed(p.srs, Date.now(), Date.now()).map(c => ({ ...c, key: `${c.id}-${d.length}` }))]) }
+  const snap = useRef(0)
+  const next = useCallback((i: number) => { stopSpeech(); const el = box.current?.children[i + 1] as HTMLElement | undefined; el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [])
+  const onScroll = () => {
+    const el = box.current; if (!el) return
+    const i = Math.round(el.scrollTop / Math.max(1, el.clientHeight))
+    if (i !== snap.current) { snap.current = i; stopSpeech() }
+    if (el.scrollTop + el.clientHeight * 3 > el.scrollHeight) setDeck(d => d.length > 400 ? d : [...d, ...buildFeed(p.srs, Date.now(), Date.now()).map(c => ({ ...c, key: `${c.id}-${d.length}` }))])
+  }
   useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.key === 'j' || e.key === 'PageDown') && box.current) { box.current.scrollBy({ top: box.current.clientHeight }); e.preventDefault() } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [])
   const isNew = useRef(p.answered === 0).current
   return <div className="relative h-full">
@@ -45,7 +52,7 @@ export default function Feed() {
         </div>
       </section>}
       {deck.map((c, i) => <section key={c.key} className="snap flex flex-col items-center px-4 pt-16 pb-6 overflow-y-auto">
-        <CardView card={c} onNext={() => next(i + (isNew ? 1 : 0))} />
+        <CardView card={c} listenId={c.key} onNext={() => next(i + (isNew ? 1 : 0))} />
       </section>)}
     </div>
   </div>
