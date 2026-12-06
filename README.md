@@ -2,7 +2,7 @@
 
 Free daily law reels and memory games for the **UPSC Recruitment Test for Assistant Public Prosecutor, Directorate of Prosecution, GNCTD** (Advt. No. 11/2026, 140 posts; test on 9 Jan 2027, per UPSC's Addendum Notice of 28 Oct 2026).
 
-> **Unofficial. Not legal advice.** Not affiliated with UPSC or GNCTD. Questions are original and AI-assisted, **not past papers**. Verify everything against the Bare Acts on [India Code](https://www.indiacode.nic.in/) and [UPSC's notices](https://upsc.gov.in/recruitment/recruitment-test/notices).
+> **Unofficial. Not legal advice.** Not affiliated with UPSC or GNCTD. Questions are original and AI-assisted, **not past papers**. Verify everything against the Bare Acts on [India Code](https://www.indiacode.nic.in/) and [UPSC's notices](https://www.upsc.gov.in/recruitment-tests/notice/).
 
 This app merges the earlier AI Studio portal and Delhi-APP-Exam-Prep into one.
 
@@ -18,6 +18,9 @@ This app merges the earlier AI Studio portal and Delhi-APP-Exam-Prep into one.
 - **PWA:** installable and offline after the first visit, with an opt-in daily reminder or a calendar (.ics) reminder.
 - **Privacy:** No account, no cookies. We count anonymous visits (Vercel Web Analytics, cookieless, screen names only) to improve the app; your progress stays on your device. No login, no Google Sheet sync, no server storage of progress, no push subscriptions. See `#/privacy`.
 - **Optional exam-update emails (off by default):** email only, unticked consent box, double opt-in through Buttondown, and one-click unsubscribe that deletes the record. Enable by setting `EXAM_UPDATES_ENABLED=true`, `BUTTONDOWN_API_KEY`, `VITE_EXAM_UPDATES=on` and `VITE_PRIVACY_CONTACT` in Vercel (see `.env.example`).
+- **Exam picker (`#/exams`):** Delhi APP is the only active exam. The rest are "Coming soon" cards with generic wording only; add exam facts only for an officially notified exam, with a source link.
+- **Unlock the next exam (off by default):** a live X/100 vote bar. It needs a free Upstash Redis (or Vercel KV) store and four server variables plus `VITE_UNLOCK_COUNTER=on` (see `.env.example`). Until then it shows no number. The count starts at a real 0, with no seed. One vote per person is best effort: a flag in the browser plus a per-network limit of 3 per 24 h using a salted SHA-256 hash that expires after 24 h (raw IPs are never stored).
+- **Exam-pack importer (owner tool, on `#/exams`):** paste the 3-pass Gemini research JSON (or the merged pack). It validates in the browser (4 options, answer 0 to 3, heads match the syllabus, https source on every item, no duplicates), maps to the shapes in `src/data/content.json` and offers a download. Packs are labelled "AI-assisted, not reviewed by a lawyer"; nothing is stored or published automatically.
 - **No account, no server.** Progress lives in the browser's localStorage. "Explain deeper" uses the student's **own** Gemini key, stored only in their browser and sent only to Google.
 
 ## Develop

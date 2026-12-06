@@ -16,8 +16,9 @@ export const FACTS = data.facts as Fact[]
 export const actName = (id: string) => ACTS.find(a => a.id === id)?.short ?? id
 
 export const INDIA_CODE = 'https://www.indiacode.nic.in/'
-export const UPSC_NOTICES = 'https://upsc.gov.in/recruitment/recruitment-test/notices'
-export const UPSC_ADDENDUM = 'https://www.upsc.gov.in/sites/default/files/AndmNotice-16-RTs-09012027-AN-Engl-281026_13.pdf'
+// Verified 6 Dec 2026: UPSC's live notice index (HTTP 200). The exact addendum PDF link could not be confirmed from a server, so both point to the index.
+export const UPSC_NOTICES = 'https://www.upsc.gov.in/recruitment-tests/notice/'
+export const UPSC_ADDENDUM = UPSC_NOTICES
 
 /** Exam facts, each tied to an official notice. Shown with the source link, never without. */
 export const EXAM = {

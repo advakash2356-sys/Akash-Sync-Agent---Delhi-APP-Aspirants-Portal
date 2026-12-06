@@ -20,7 +20,7 @@ export default function Mock() {
   if (!n) return <GameFrame title="Mock Paper" sub="Timed, with UPSC's one-third deduction for wrong answers. Blanks cost nothing.">
     <Result big="Mock" line="Practice pacing is 1 minute per question. The real test is 2 hours, objective multiple choice, English only." />
     <p className="text-xs mt-2 opacity-75 text-center">Scheme: <Src href={UPSC_ADDENDUM}>UPSC Addendum Notice</Src>. Questions are original practice items, not past papers.</p>
-    <div className="mt-4 flex gap-2 justify-center">{[10, 20, QUESTIONS.length].map(k => <button key={k} className="btn-solid" onClick={() => begin(k)}>{k === QUESTIONS.length ? `All ${k}` : k} questions</button>)}</div>
+    <div className="mt-4 flex flex-wrap gap-2 justify-center">{[10, 20, QUESTIONS.length].map(k => <button key={k} className="btn-solid" onClick={() => begin(k)}>{k === QUESTIONS.length ? `All ${k}` : k} questions</button>)}</div>
   </GameFrame>
   return <GameFrame title="Mock Paper" sub={done ? 'Marked' : `${Object.keys(ans).length}/${qs.length} answered`} right={!done && <span className="tabular-nums font-semibold">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>}>
     {done && <Result big={`${net.toFixed(2)} / ${qs.length}`} line={`${right} right · ${wrong} wrong (−${(wrong / 3).toFixed(2)}) · ${qs.length - right - wrong} blank`}><button className="btn-solid" onClick={() => setN(null)}>New paper</button></Result>}

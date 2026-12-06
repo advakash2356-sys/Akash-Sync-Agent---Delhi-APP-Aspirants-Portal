@@ -1,0 +1,4 @@
+Contact: https://github.com/advakash2356-sys/Akash-Sync-Agent---Delhi-APP-Aspirants-Portal/security/advisories/new
+Expires: 2027-06-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://delhi-app-aspirants-portal-by-asa.vercel.app/.well-known/security.txt

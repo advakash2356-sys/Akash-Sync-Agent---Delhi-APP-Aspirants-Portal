@@ -263,7 +263,7 @@
 "id": "u4",
 "subtitle": "Trial Procedures, Charge Framing (Secs. 234–247) & Bail Gates",
 "subject": "Trial Practice & Procedure",
-"overview": "Sections 234 to 247 BNSS govern charges. Distinct charge for every distinct offence under Section 241; Joinder of 3 offences of same kind within 12 months under Section 242; and alteration at any time before judgment under Section 239. Also covers regular bail under Section 480/483 and anticipatory bail under Section 482.",
+"overview": "Sections 234 to 247 BNSS govern charges. Distinct charge for every distinct offence under Section 241; Joinder of up to 5 offences of same kind within 12 months under Section 242; and alteration at any time before judgment under Section 239. Also covers regular bail under Section 480/483 and anticipatory bail under Section 482.",
 "keySections": [
 {
 "section": "Section 239 BNSS",
@@ -276,7 +276,7 @@
 "section": "Section 242 & 243 BNSS",
 "title": "Joinder of Charges & Same Transaction",
 "ingredients": [
-"3 offences of same kind within 12 months, or offences committed in one series so connected as to form same transaction."
+"Up to 5 offences of same kind within 12 months, or offences committed in one series so connected as to form same transaction."
 ]
 },
 {
@@ -288,11 +288,11 @@
 }
 ],
 "thresholds": [
-"3 Offences within 12 Months: Joinder threshold under Section 242 BNSS.",
+"5 Offences within 12 Months: Joinder threshold under Section 242 BNSS.",
 "Any Time Before Judgment: Time limit to alter charges under Section 239 BNSS."
 ],
 "tip": "When drafting alternate charges under Section 240, frame alternative counts (e.g. S.103 vs S.306) to prevent acquittal if direct intent cannot be proven.",
-"listen": "Welcome to Level 4: The Courtroom Arena. Remember Section 239 allows alteration of charges at any time before judgment. Under Section 242, three offences of the same kind committed within 12 months can be charged and tried together in one trial. Sections 480 through 484 govern bail, with anticipatory bail handled under Section 482 BNSS.",
+"listen": "Welcome to Level 4: The Courtroom Arena. Remember Section 239 allows alteration of charges at any time before judgment. Under Section 242, up to five offences of the same kind committed within 12 months can be charged and tried together in one trial. Sections 480 through 484 govern bail, with anticipatory bail handled under Section 482 BNSS.",
 "act": "bnss-2023",
 "title": "Trial Procedures, Charge Framing (Secs. 234–247) & Bail Gates"
 },
@@ -317,7 +317,7 @@
 ]
 },
 {
-"section": "Section 24 BSA",
+"section": "Section 22 BSA",
 "title": "Confession Caused by Inducement, Threat or Promise",
 "ingredients": [
 "Confession in criminal proceeding irrelevant if caused by inducement, threat or promise proceeding from person in authority."
@@ -450,8 +450,8 @@
 "16 to 18 Years: Preliminary assessment age under Section 15 Juvenile Justice Act, 2015.",
 "6 Months: Penalty under Section 21 POCSO for failure to report."
 ],
-"tip": "In written Mains questions, always cite Abdul Khader when addressing whether an appeal against a pre-July 1 conviction lies under CrPC or BNSS.",
-"listen": "Welcome to Level 8: The Supreme Jurist Summit. In Abdul Khader v. State of Kerala, the court settled that appeals filed on or after July 1, 2024 must be filed under Section 415 BNSS. Under Section 138 of the NI Act, remember the strict notice and complaint timelines. Under the JJ Act, preliminary assessment applies to minors between 16 and 18 years in heinous offences.",
+"tip": "In written Mains questions, cite Abdul Khader (Kerala High Court, 2024) when addressing whether an appeal against a pre-July 1 conviction lies under CrPC or BNSS.",
+"listen": "Welcome to Level 8: The Supreme Jurist Summit. In Abdul Khader v. State of Kerala, the Kerala High Court held that appeals filed on or after July 1, 2024 must be filed under Section 415 BNSS. Under Section 138 of the NI Act, remember the strict notice and complaint timelines. Under the JJ Act, preliminary assessment applies to minors between 16 and 18 years in heinous offences.",
 "act": "bnss-2023",
 "title": "Sec. 531 BNSS Transition, POCSO Act, NI Act Sec. 138, JJ Act"
 }
@@ -514,7 +514,7 @@
 "Verbal insult in public"
 ],
 "answer": 1,
-"explain": "Section 38 BNS specifies 6 lethal hazards (death, grievous hurt, rape, unnatural lust, kidnapping/abduction, wrongful confinement) justifying lethal self-defense (Option B).",
+"explain": "Section 38 BNS lists seven situations that justify causing death in private defence: death, grievous hurt, rape, unnatural lust, kidnapping/abduction, wrongful confinement (no recourse to authorities) and acid attack (Option B lists the first six).",
 "ref": "Section 38 Bharatiya Nyaya Sanhita, 2023"
 },
 {
@@ -628,13 +628,13 @@
 "topic": "Trial Procedures, Charge Framing (Secs. 234–247) & Bail Gates",
 "q": "Under Section 242(1) of the BNSS, how many offences of the same kind committed by an accused within what time period may be charged with and tried at one trial?",
 "options": [
-"Three offences within 12 months",
+"Five offences within 12 months",
 "Two offences within 6 months",
 "Four offences within 18 months",
 "Any number of offences within 2 years"
 ],
 "answer": 0,
-"explain": "Section 242(1) BNSS specifies that an accused may be charged and tried at one trial for not more than three offences of the same kind committed within a period of twelve months (Option A).",
+"explain": "Section 242(1) BNSS specifies that an accused may be charged and tried at one trial for not more than five offences of the same kind committed within a period of twelve months (Option A). The old CrPC s.219 limit was three.",
 "ref": "Section 242(1) BNSS, 2023"
 },
 {
@@ -660,11 +660,11 @@
 "options": [
 "Only the investigating police officer who seized the device",
 "Only a certified government cyber forensic examiner",
-"A person occupying a responsible official position in relation to device operation or management",
+"A person in charge of the device or of the management of the relevant activities, together with an expert",
 "The Judicial Magistrate recording remand"
 ],
 "answer": 2,
-"explain": "Section 63(4) BSA permits the custodian or person occupying a responsible official position in relation to the operation or management of the relevant device/system to sign the statutory certificate (Option C).",
+"explain": "Section 63(4) BSA requires the Schedule certificate to be signed by a person in charge of the computer/communication device or the management of the relevant activities AND an expert (Option C). Part A is for the custodian, Part B for the expert.",
 "ref": "Section 63(4) Bharatiya Sakshya Adhiniyam, 2023"
 },
 {
@@ -686,7 +686,7 @@
 "id": "q5-3",
 "act": "bsa-2023",
 "topic": "BSA Evidence, Confessions & Digital Records (Sec. 63)",
-"q": "Under Section 24 of the BSA, 2023, a confession made by an accused person is irrelevant in a criminal proceeding if:",
+"q": "Under Section 22 of the BSA, 2023, a confession made by an accused person is irrelevant in a criminal proceeding if:",
 "options": [
 "It appears to have been caused by inducement, threat or promise proceeding from a person in authority",
 "It was made without legal counsel present in the room",
@@ -694,8 +694,8 @@
 "It was transcribed electronically without audio recording"
 ],
 "answer": 0,
-"explain": "Section 24 BSA explicitly renders confessions irrelevant if caused by inducement, threat, or promise proceeding from a person in authority (Option A).",
-"ref": "Section 24 BSA, 2023"
+"explain": "Section 22 BSA explicitly renders confessions irrelevant if caused by inducement, threat, or promise proceeding from a person in authority (Option A).",
+"ref": "Section 22 BSA, 2023"
 },
 {
 "id": "q6-1",
@@ -716,7 +716,7 @@
 "id": "q6-2",
 "act": "pc-act-1988",
 "topic": "Prevention of Corruption Act (Secs. 17A, 19, 20) & DSPE Act",
-"q": "Under the Second Proviso to Section 19(1) of the Prevention of Corruption Act, 1988, the competent authority must convey its decision on sanction within a period of:",
+"q": "Under the provisos to Section 19(1) of the Prevention of Corruption Act, 1988, the competent authority must convey its decision on sanction within a period of:",
 "options": [
 "One month (+15 days extension)",
 "Six months strictly with no extension permitted",
@@ -724,7 +724,7 @@
 "Twelve months from the date of submission of the police report"
 ],
 "answer": 2,
-"explain": "Section 19(1) Second Proviso prescribes three months, extendable by one further month where consultation is required (Option C).",
+"explain": "The provisos to Section 19(1) prescribe three months, extendable by one further month where consultation is required (Option C).",
 "ref": "Section 19(1) PoCA, 1988"
 },
 {
@@ -799,7 +799,7 @@
 "Article 226 writ petition of the Constitution only"
 ],
 "answer": 2,
-"explain": "In Abdul Khader v. State of Kerala (2024), it was held that any appeal filed on or after July 1, 2024 must be instituted under Section 415 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (Option C).",
+"explain": "In Abdul Khader v. State of Kerala (Kerala High Court, 15 July 2024), it was held that any appeal filed on or after July 1, 2024 must be instituted under Section 415 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (Option C).",
 "ref": "Section 415 & 531 BNSS & Abdul Khader (2024)"
 },
 {
@@ -987,9 +987,9 @@
 "15 days"
 ],
 "answer": 2,
-"explain": "Examiners tempt aspirants with 24 hours or 15 days. The statutory immunity window under S.8(1) Proviso is strictly 7 days from the date of giving undue advantage.",
+"explain": "Examiners tempt aspirants with 24 hours or 15 days. The reporting window in the Second Proviso to S.8(1) is strictly 7 days from the date of giving undue advantage.",
 "hook": "PC Act S.8 Coerced Giver = 7-Day Confession Clock for Immunity!",
-"ref": "PC Act, 1988 S.8(1) First Proviso"
+"ref": "PC Act, 1988 S.8(1) Second Proviso"
 },
 {
 "id": "mcq-t16-01",
@@ -1403,7 +1403,7 @@
 "High Court Inherent Writ rules"
 ],
 "answer": 1,
-"explain": "Pending trials stay under CrPC, but any fresh appeal filed on/after 1 July 2024 is instituted under BNSS §415.",
+"explain": "Pending proceedings stay under CrPC, but the Kerala High Court (Abdul Khader, 15 July 2024) held that a fresh appeal filed on/after 1 July 2024 is instituted under BNSS §415. Other High Courts may differ.",
 "bridge": "CrPC §374 Appeal ↔ BNSS §415 & §531(2)(a) (Post-July 1, 2024 filings)",
 "ref": "BNSS §531"
 },
@@ -1532,8 +1532,8 @@
 "cat": "Trial & Procedure",
 "statute": "Bharatiya Nagarik Suraksha Sanhita",
 "section": "Section 242(1) BNSS",
-"metric": "3 Offences in 12 Months",
-"rule": "Joinder of charges: Maximum 3 offences of the same kind committed within 12 months in one trial.",
+"metric": "5 Offences in 12 Months",
+"rule": "Joinder of charges: Maximum 5 offences of the same kind committed within 12 months in one trial.",
 "trap": "Does not apply to offences committed against different victims unless forming same transaction.",
 "act": "bnss-2023"
 },
@@ -1680,7 +1680,7 @@
 "new": "Section 239 & 242 BNSS",
 "newStatute": "BNSS, 2023",
 "title": "Alteration of Charges & Joinder Thresholds",
-"change": "Section 239 BNSS preserves the power to alter charges right up to the final verdict; Section 242 retains the 3 offences / 12 months rule.",
+"change": "Section 239 BNSS preserves the power to alter charges right up to the final verdict; Section 242 raises the CrPC limit of 3 offences to 5 offences of the same kind within 12 months.",
 "trap": "Alteration does not invalidate the trial provided the accused is given an opportunity to recall witnesses if prejudiced.",
 "hook": "Charge can be changed up to the final chime before judgment!",
 "act": "bnss-2023"
@@ -1779,9 +1779,9 @@
 "new": "Section 34–44 BNS",
 "newStatute": "BNS, 2023",
 "title": "Right of Private Defence & Lethal Defense Grounds",
-"change": "Section 38 BNS codifies the 6 lethal defence triggers for body; Section 41 BNS codifies property triggers (robbery, house-breaking by night, mischief by fire).",
+"change": "Section 38 BNS codifies the 7 lethal defence triggers for body (incl. acid attack); Section 41 BNS codifies property triggers (robbery, house-breaking by night, mischief by fire).",
 "trap": "Private defence is a defensive shield, not a punitive weapon of revenge. It commences when reasonable apprehension arises and continues as long as apprehension lasts.",
-"hook": "100 IPC body defence -> 38 BNS. 6 lethal grounds where law permits lethal self-protection.",
+"hook": "100 IPC body defence -> 38 BNS. 7 lethal grounds where law permits lethal self-protection.",
 "act": "bns-2023"
 },
 {
@@ -1915,7 +1915,7 @@
 "act": "pc-act-1988",
 "title": "PC Act, 1988 (Post-2018 Amendment): Bribery, Bribe-Giver & Disproportionate Assets",
 "rule": "2018 Amendment criminalizes bribe-giving directly under S.8 (up to 7 yrs), introduces corporate liability (S.9), narrows S.13(1) misconduct to misappropriation & disproportionate assets (4–10 yrs), and mandates 2-year trial timeline (extendable to 4 yrs max under S.4(4)).",
-"trap": "TRAP: S.8(1) First Proviso gives immunity to a person compelled to give undue advantage ONLY if they report to law enforcement/investigating agency within SEVEN DAYS of giving it; S.20 presumption applies to S.7 & S.11, NOT to S.13(1)(b) DA!"
+"trap": "TRAP: S.8(1) First Proviso exempts a person compelled to give undue advantage, but the Second Proviso makes that exemption depend on a report to give undue advantage to law enforcement/investigating agency within SEVEN DAYS of giving it; S.20 presumption applies to S.7 & S.11, NOT to S.13(1)(b) DA!"
 },
 {
 "id": "fact-day-16",

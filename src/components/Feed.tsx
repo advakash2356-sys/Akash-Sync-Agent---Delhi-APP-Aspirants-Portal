@@ -15,7 +15,7 @@ export function Hud() {
   const due = dueIds(p.srs).length
   return <div className="flex items-center gap-2 text-sm">
     <span className="glass rounded-full px-3 py-1.5 flex items-center gap-1.5 font-semibold" title="Daily streak"><Flame size={15} className="text-brass" aria-hidden />{liveStreak(p.streak)}<span className="sr-only">day streak</span>{p.streak.freezes > 0 && <Snowflake size={13} className="text-sky-400" aria-label="1 streak freeze ready" />}</span>
-    <span className="glass rounded-full px-3 py-1.5 flex items-center gap-2 font-semibold" title={`${p.xp} XP`}>Lv {lvl}<span className="w-14 h-1.5 rounded-full bg-ink/15 dark:bg-parchment/15 overflow-hidden" aria-hidden><span className="block h-full bg-brass" style={{ width: `${((p.xp - lo) / (hi - lo)) * 100}%` }} /></span></span>
+    <span className="glass rounded-full px-3 py-1.5 flex items-center gap-2 font-semibold whitespace-nowrap" title={`${p.xp} XP`}>Lv {lvl}<span className="w-14 max-[420px]:hidden h-1.5 rounded-full bg-ink/15 dark:bg-parchment/15 overflow-hidden" aria-hidden><span className="block h-full bg-brass" style={{ width: `${((p.xp - lo) / (hi - lo)) * 100}%` }} /></span></span>
     {due > 0 && <a href="#/today" className="glass rounded-full px-3 py-1.5 flex items-center gap-1.5 font-semibold"><Layers size={14} className="text-brass" aria-hidden />{due} due</a>}
   </div>
 }
