@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
-import { ACTS, UNITS, THRESHOLDS, SOURCES, EXAM, INDIA_CODE, actName } from '../content'
+import { ACTS, UNITS, THRESHOLDS, SOURCES, EXAM, actSource, actName } from '../content'
 import { useProgress } from '../lib/store'
 import { Ring, Src } from './ui'
 import { ListenButton } from './ListenButton'
@@ -15,7 +15,7 @@ export default function Syllabus() {
   const rows = THRESHOLDS.filter(t => !q || (t.section + t.metric + t.rule + t.cat).toLowerCase().includes(q.toLowerCase()))
   return <div className="max-w-5xl mx-auto px-4 py-6 space-y-8">
     <header className="flex items-end gap-5 justify-between flex-wrap"><div><p className="label text-brass-deep dark:text-brass">Syllabus</p><h1 className="font-display text-4xl sm:text-5xl">Fifteen Acts. One ledger.</h1>
-      <p className="mt-2 opacity-80 max-w-2xl">These are the 15 Acts in the Recruitment Test syllabus (source: <Src href={SOURCES[0].u}>UPSC Addendum Notice</Src>). The old IPC, CrPC and Evidence Act are replaced by BNS, BNSS and BSA. Tick an Act when you have covered it. The three groups are our study priorities, not UPSC's.</p></div>
+      <p className="mt-2 opacity-80 max-w-2xl">These are the 15 Acts in the Recruitment Test syllabus (source: <Src href={SOURCES[0].u}>UPSC Addendum Notice</Src>). The old IPC, CrPC and Evidence Act are replaced by BNS, BNSS and BSA. Nothing outside these 15 is in the test. Tick an Act when you have covered it. The three groups are our study priorities, not UPSC's.</p></div>
       <Ring value={p.syllabus.filter(id => official.some(a => a.id === id)).length} max={official.length} size={84}><span className="font-bold text-sm">{p.syllabus.filter(id => official.some(a => a.id === id)).length}/{official.length}</span></Ring></header>
     {tiers.map(t => <section key={t}><h2 className="label opacity-75 mb-3">{t}</h2><ul className="space-y-3">{ACTS.filter(a => a.tierName === t).map(a => {
       const units = UNITS.filter(u => u.act === a.id || (a.id === 'dspe-1946' && u.id === 'u6') || (a.id === 'it-act-2000' && u.id === 'u7')); const done = p.syllabus.includes(a.id); const isOpen = open === a.id
@@ -31,7 +31,7 @@ export default function Syllabus() {
           <div className="mt-3 grid sm:grid-cols-2 gap-3">{u.keySections.map(k => <div key={k.section} className="rounded-2xl bg-ink/5 dark:bg-parchment/5 p-4"><p className="label text-brass-deep dark:text-brass">{k.section}</p><p className="font-semibold mt-1">{k.title}</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4 opacity-90">{k.ingredients.map(x => <li key={x}>{x}</li>)}</ul>{k.punishment && <p className="text-xs mt-2 opacity-75">{k.punishment}</p>}</div>)}</div>
           <p className="label mt-4 opacity-75">Numbers to memorise</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4">{u.thresholds.map(x => <li key={x}>{x}</li>)}</ul>
           <p className="mt-3 text-sm rounded-2xl border border-brass/40 bg-brass/10 p-3"><strong>Prosecution tip:</strong> {u.tip}</p>
-        </div>)}<p className="text-xs opacity-75"><Src href={INDIA_CODE}>Read the Bare Act on India Code</Src></p></div>}
+        </div>)}<p className="text-xs opacity-75"><Src href={actSource(a.id)}>Read {a.short} on India Code</Src></p></div>}
       </li> })}</ul></section>)}
     <section><h2 className="font-display text-3xl">Threshold matrix</h2><p className="text-sm opacity-80 mt-1">The numbers examiners like to swap. Filter by section, number or topic.</p>
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter, e.g. bail, 7 years, PMLA" aria-label="Filter thresholds" className="mt-3 w-full rounded-full border border-ink/15 dark:border-parchment/20 bg-transparent px-5 min-h-11" />

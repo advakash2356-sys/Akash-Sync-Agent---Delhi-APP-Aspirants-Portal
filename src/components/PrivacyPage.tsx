@@ -14,6 +14,7 @@ export default function PrivacyPage() {
     <H>Exam vote (optional)</H>
     {UNLOCK_ON ? <p>The "Unlock the next exam" button adds 1 to a shared count. We store that number, and a one-way scrambled fingerprint of your network address (a salted SHA-256 hash, never the address itself) that is deleted automatically after 24 hours so one network cannot vote many times. A flag in your browser's local storage remembers that you voted. No name, email or account is involved.</p>
       : <p>The "Unlock the next exam" vote counter is not switched on yet, so nothing is collected. When it opens, it will store only a number, plus a salted one-way hash of your network address that is deleted after 24 hours to stop repeat votes. No name, email or account is involved.</p>}
+    <p>Once the vote counter is switched on, the scrambled network-address fingerprint still counts as personal data under India's DPDP Act, even though it is one-way. We keep it only to stop one network voting many times, and it is deleted automatically after 24 hours. You can ask us to erase anything we hold using the contact below.</p>
     <H>Gemini key (optional)</H><p>If you add your own Gemini key, it is sent only from your browser directly to Google when you tap "Explain deeper". It never reaches our servers. Google's terms apply to that request.</p>
     <H>Exam update emails (optional)</H>
     {EXAM_UPDATES_ON ? <>

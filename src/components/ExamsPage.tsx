@@ -6,6 +6,8 @@ import { Src } from './ui'
 import { UnlockBar } from './UnlockBar'
 
 const PackImporter = lazy(() => import('./PackImporter'))
+// Owner-only tool, hidden from students. Set VITE_OWNER_TOOLS=on in a private build to use it.
+const OWNER_TOOLS = import.meta.env.VITE_OWNER_TOOLS === 'on'
 
 export default function ExamsPage() {
   return <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
@@ -24,9 +26,9 @@ export default function ExamsPage() {
     </ul>
     <UnlockBar />
     <p className="text-sm opacity-80">Want a particular exam? <a className="underline" href={ISSUES} target="_blank" rel="noopener noreferrer">Tell us on GitHub</a>. No account on this app needed.</p>
-    <details className="card-surface p-5 group">
+    {OWNER_TOOLS && <details className="card-surface p-5 group">
       <summary className="cursor-pointer font-semibold flex items-center justify-between gap-3 min-h-11">For the app owner: check a researched exam pack<ChevronDown size={18} className="group-open:rotate-180 transition" aria-hidden /></summary>
       <div className="mt-3"><Suspense fallback={<p role="status" className="opacity-70">Loading…</p>}><PackImporter /></Suspense></div>
-    </details>
+    </details>}
   </div>
 }
