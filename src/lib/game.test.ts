@@ -41,7 +41,9 @@ import { parseBackup, exportBackup } from './store'
 describe('backup import', () => {
   it('rejects junk and accepts a round trip', () => {
     expect(typeof parseBackup('nope')).toBe('string')
-    expect(parseBackup('{"v":2}')).toBe('This is not a LexUp progress backup.')
+    expect(parseBackup('{"v":2}')).toBe('This is not a LawSaab Arc progress backup.')
+    const fromLexup = parseBackup(JSON.stringify({ app: 'lexup', progress: { v: 1, xp: 9 } }))
+    expect(typeof fromLexup === 'object' && fromLexup.xp).toBe(9)
     const ok = parseBackup(JSON.stringify({ progress: { v: 1, xp: 120, srs: { 'q1-1': { box: 9, due: 1, seen: 1, right: 1, wrong: 0, last: 1 }, 'bad id!': {} }, streak: { count: 3, best: 4, lastDay: '2026-12-05', freezes: 5 }, days: { '2026-12-05': { n: 4, c: 3, xp: 40 }, hack: 1 }, settings: { sound: 'x' }, evil: '<script>' } }))
     expect(typeof ok).toBe('object')
     if (typeof ok === 'object') { expect(ok.xp).toBe(120); expect(ok.srs['q1-1'].box).toBe(5); expect(ok.srs['bad id!']).toBeUndefined(); expect(ok.streak.freezes).toBe(1); expect(Object.keys(ok.days)).toEqual(['2026-12-05']); expect(ok.settings.sound).toBe(false); expect('evil' in ok).toBe(false)

@@ -16,7 +16,7 @@ export function ExamUpdates() {
     <p className="text-sm opacity-80">Only your email. The app works fully without it. <a href="#/privacy" className="underline">Privacy notice</a></p>
     <input type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" aria-label="Email address" className="w-full rounded-full border border-ink/15 dark:border-parchment/20 bg-transparent px-4 min-h-11" />
     <input tabIndex={-1} autoComplete="off" value={hp} onChange={e => setHp(e.target.value)} className="hidden" aria-hidden name="website" />
-    <label className="flex gap-3 items-start text-sm"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 w-5 h-5 accent-[#d4a24c]" /><span>I agree to receive exam updates from LexUp by email. I can unsubscribe anytime.</span></label>
+    <label className="flex gap-3 items-start text-sm"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 w-5 h-5 accent-[#d4a24c]" /><span>I agree to receive exam updates from LawSaab Arc by email. I can unsubscribe anytime.</span></label>
     <button className="btn-solid w-full" disabled={st.busy}>{st.busy ? 'Sending…' : 'Subscribe'}</button>
     {st.ok && <p className="text-sm text-win" role="status">{st.ok}</p>}{st.err && <p className="text-sm text-miss" role="alert">{st.err}</p>}
   </form>

@@ -1,4 +1,4 @@
-# LexUp: level up for the Delhi APP exam (made by Akash Sync Agent)
+# LawSaab Arc: level up for the Delhi APP exam (made by Akash Sync Agent)
 
 Free daily law reels and memory games for the **UPSC Recruitment Test for Assistant Public Prosecutor, Directorate of Prosecution, GNCTD** (Advt. No. 11/2026, 140 posts; test on 9 Jan 2027, per UPSC's Addendum Notice of 28 Oct 2026).
 
