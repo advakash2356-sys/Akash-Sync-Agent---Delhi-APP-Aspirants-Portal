@@ -37,7 +37,8 @@ describe('srs', () => {
   })
 })
 
-import { parseBackup, exportBackup } from './store'
+import { parseBackup, exportBackup, hydrateProgress, knownCardIds } from './store'
+import { mastered, dueIds, pruneStaleSrs } from './srs'
 describe('backup import', () => {
   it('rejects junk and accepts a round trip', () => {
     expect(typeof parseBackup('nope')).toBe('string')
@@ -51,5 +52,34 @@ describe('backup import', () => {
     expect(typeof ok).toBe('object')
     if (typeof ok === 'object') { expect(ok.xp).toBe(120); expect(ok.srs['q1-1'].box).toBe(5); expect(ok.srs['bad id!']).toBeUndefined(); expect(ok.streak.freezes).toBe(1); expect(Object.keys(ok.days)).toEqual(['2026-12-05']); expect(ok.settings.sound).toBe(false); expect('evil' in ok).toBe(false)
       const again = parseBackup(exportBackup(ok)); expect(typeof again === 'object' && again.xp).toBe(120) }
+  })
+})
+
+describe('stale SRS pruning', () => {
+  const stale = () => ({
+    'q1-1': { box: 4, due: 1, seen: 2, right: 2, wrong: 0, last: 1 },
+    'q8-2': { box: 4, due: 1, seen: 2, right: 2, wrong: 0, last: 1 },
+    'q8-3': { box: 4, due: 1, seen: 2, right: 2, wrong: 0, last: 1 },
+    'th-3': { box: 4, due: 0, seen: 1, right: 1, wrong: 0, last: 1 },
+    'th-14': { box: 1, due: 0, seen: 1, right: 0, wrong: 1, last: 1 },
+    'gone-card': { box: 5, due: 0, seen: 1, right: 1, wrong: 0, last: 1 },
+  })
+  it('drops progress for question and card ids that no longer exist', () => {
+    expect(knownCardIds().has('q1-1')).toBe(true)
+    for (const id of ['q8-2', 'q8-3', 'q8-4', 'th-3', 'th-14', 'gone-card']) expect(knownCardIds().has(id)).toBe(false)
+    const cleaned = pruneStaleSrs(stale(), knownCardIds())
+    expect(Object.keys(cleaned)).toEqual(['q1-1'])
+    expect(mastered(cleaned)).toBe(1)
+    expect(dueIds(cleaned, 10)).toEqual(['q1-1'])
+    const loaded = hydrateProgress({ v: 1, srs: stale() })
+    expect(Object.keys(loaded.srs)).toEqual(['q1-1'])
+    expect(mastered(loaded.srs)).toBe(1)
+    expect(dueIds(loaded.srs, 10)).toEqual(['q1-1'])
+    const imported = parseBackup(JSON.stringify({ app: 'akash-sync-delhi-app', progress: { v: 1, srs: stale() } }))
+    expect(typeof imported).toBe('object')
+    if (typeof imported === 'object') {
+      expect(Object.keys(imported.srs)).toEqual(['q1-1'])
+      expect(mastered(imported.srs)).toBe(1)
+    }
   })
 })

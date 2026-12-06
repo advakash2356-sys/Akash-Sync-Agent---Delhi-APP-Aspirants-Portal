@@ -22,14 +22,18 @@ describe('voice and rate', () => {
     expect(clampRate(1.05)).toBe(1.05)
     expect(clampRate('fast')).toBe(1)
   })
-  it('prefers en-IN, then hi-IN, then English, and honours a saved name', () => {
+  it('prefers en-IN, then any English, and Hindi only as a last resort', () => {
     const voices = [
       { name: 'Samantha', lang: 'en-US' },
       { name: 'Raveena', lang: 'en-IN' },
       { name: 'Lekha', lang: 'hi-IN' },
     ]
     expect(pickPreferredVoice(voices)?.name).toBe('Raveena')
-    expect(pickPreferredVoice(voices.filter(v => v.lang !== 'en-IN'))?.name).toBe('Lekha')
+    expect(pickPreferredVoice(voices.filter(v => v.lang !== 'en-IN'))?.name).toBe('Samantha')
+    expect(pickPreferredVoice([{ name: 'Lekha', lang: 'hi-IN' }, { name: 'Daniel', lang: 'en-GB' }])?.name).toBe('Daniel')
+    expect(pickPreferredVoice([{ name: 'Lekha', lang: 'hi-IN' }, { name: 'English', lang: 'en' }])?.name).toBe('English')
+    expect(pickPreferredVoice([{ name: 'Lekha', lang: 'hi-IN' }, { name: 'Google हिन्दी', lang: 'hi' }])?.name).toBe('Google हिन्दी')
+    expect(pickPreferredVoice([{ name: 'Lekha', lang: 'hi-IN' }])?.name).toBe('Lekha')
     expect(pickPreferredVoice(voices, 'Samantha')?.name).toBe('Samantha')
     expect(pickPreferredVoice(voices, 'Missing')?.name).toBe('Raveena')
     expect(pickPreferredVoice([])).toBeNull()

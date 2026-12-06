@@ -15,6 +15,14 @@ export const isDue = (c: CardState | undefined, now = Date.now()) => !!c && c.du
 export const dueIds = (m: SrsMap, now = Date.now()) => Object.keys(m).filter(id => isDue(m[id], now))
 export const mastered = (m: SrsMap) => Object.values(m).filter(c => c.box >= 4).length
 
+/** Drop Leitner entries whose question or card id is no longer in the bank. */
+export function pruneStaleSrs(m: SrsMap, known: Iterable<string>): SrsMap {
+  const ids = known instanceof Set ? known : new Set(known)
+  const out: SrsMap = {}
+  for (const [id, c] of Object.entries(m)) if (ids.has(id)) out[id] = c
+  return out
+}
+
 /** Interleave items round-robin across groups (syllabus heads) so consecutive cards differ. */
 export function interleave<T>(items: T[], key: (t: T) => string): T[] {
   const groups = new Map<string, T[]>()
