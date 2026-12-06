@@ -19,7 +19,7 @@ const ROWS: [string, string, string, string][] = [
 export default function CreditsPage() {
   return <article className="max-w-2xl mx-auto px-4 py-6 leading-relaxed">
     <p className="label text-brass-deep dark:text-brass">Credits and licences</p><h1 className="font-display text-4xl">Built with open source</h1>
-    <p className="mt-3 opacity-85">Akash Sync is made by <strong>Akash Sync Agent</strong>. Thank you to the projects below. Each is used under its own licence; the full notices are in <Src href={`${REPO}/blob/main/THIRD_PARTY_NOTICES.md`}>THIRD_PARTY_NOTICES.md</Src>.</p>
+    <p className="mt-3 opacity-85">LawSaab Arc is made by <strong>Akash Sync Agent</strong>. Thank you to the projects below. Each is used under its own licence; the full notices are in <Src href={`${REPO}/blob/main/THIRD_PARTY_NOTICES.md`}>THIRD_PARTY_NOTICES.md</Src>.</p>
     <div className="mt-5 overflow-x-auto card-surface"><table className="w-full text-sm"><caption className="sr-only">Open-source components and licences</caption>
       <thead><tr className="text-left border-b border-ink/10 dark:border-parchment/15"><th scope="col" className="p-3">Project</th><th scope="col" className="p-3">Licence</th><th scope="col" className="p-3">Used for</th></tr></thead>
       <tbody>{ROWS.map(([n, l, u, h]) => <tr key={n} className="border-b last:border-0 border-ink/10 dark:border-parchment/10 align-top"><td className="p-3"><Src href={h}>{n}</Src></td><td className="p-3">{l}</td><td className="p-3">{u}</td></tr>)}</tbody></table></div>

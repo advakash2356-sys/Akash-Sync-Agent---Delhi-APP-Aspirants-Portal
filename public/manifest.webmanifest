@@ -1,7 +1,7 @@
 {
-  "name": "Akash Sync: Delhi APP law reels",
-  "short_name": "Akash Sync",
-  "description": "Daily law reels and memory games for the UPSC Delhi APP Recruitment Test. Unofficial.",
+  "name": "LawSaab Arc: level up for the Delhi APP exam",
+  "short_name": "LawSaab",
+  "description": "LawSaab Arc: daily law reels and memory games for the UPSC Delhi APP Recruitment Test. Unofficial. Made by Akash Sync Agent.",
   "start_url": "/#/",
   "scope": "/",
   "display": "standalone",

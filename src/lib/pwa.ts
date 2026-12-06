@@ -29,6 +29,6 @@ export async function disableReminder() { try { const reg = await navigator.serv
 export function downloadICS(hour = 19) {
   const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(hour, 0, 0, 0)
   const f = (x: Date) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Akash Sync Agent//Akash Sync Delhi APP//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@akash-sync-delhi-app`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d)}`, `DTEND:${f(new Date(d.getTime() + 10 * 60000))}`, 'RRULE:FREQ=DAILY', 'SUMMARY:Delhi APP: 5 law cards (10 minutes)', 'DESCRIPTION:Open Akash Sync and clear your due cards.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Time for your 5 cards', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Akash Sync Agent//LawSaab Arc Delhi APP//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@lawsaab-delhi-app`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d)}`, `DTEND:${f(new Date(d.getTime() + 10 * 60000))}`, 'RRULE:FREQ=DAILY', 'SUMMARY:Delhi APP: 5 law cards (10 minutes)', 'DESCRIPTION:Open LawSaab Arc and clear your due cards.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Time for your 5 cards', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'delhi-app-daily-reminder.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000)
 }
