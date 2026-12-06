@@ -1,11 +1,11 @@
 import data from './data/content.json'
 
 export type Act = { id: string; short: string; full: string; tier: number; tierName: string; legacy: string | null }
-export type Question = { id: string; act: string; topic: string; q: string; options: string[]; answer: number; explain: string; ref: string; hook?: string; bridge?: string }
-export type Threshold = { id: string; cat: string; statute: string; section: string; metric: string; rule: string; trap: string; act: string }
+export type Question = { id: string; act: string; topic: string; q: string; options: string[]; answer: number; explain: string; ref: string; hook?: string; bridge?: string; source?: string }
+export type Threshold = { id: string; cat: string; statute: string; section: string; metric: string; rule: string; trap: string; act: string; source?: string }
 export type Mapping = { id: string; old: string; new: string; newStatute: string; title: string; change: string; trap: string; hook: string; act: string }
-export type Fact = { id: string; act: string; title: string; rule: string; trap: string }
-export type Unit = { id: string; act: string; title: string; subject: string; overview: string; keySections: { section: string; title: string; ingredients: string[]; punishment?: string }[]; thresholds: string[]; tip: string; listen: string }
+export type Fact = { id: string; act: string; title: string; rule: string; trap: string; source?: string }
+export type Unit = { id: string; act: string; title: string; subject: string; overview: string; keySections: { section: string; title: string; ingredients: string[]; punishment?: string }[]; thresholds: string[]; tip: string; listen: string; source?: string }
 
 export const ACTS = data.acts as Act[]
 export const UNITS = data.units as Unit[]
@@ -29,6 +29,10 @@ export const ACT_SOURCES: Record<string, string> = {
   'ep-act-1986': IC(13656), 'competition-2002': IC(2010), 'trademarks-1999': IC(1993), 'contract-1872': IC(2187), 'gi-act-1999': IC(1981),
 }
 export const actSource = (id: string) => ACT_SOURCES[id] ?? INDIA_CODE
+/** The item's own official source link (content-pack items carry one), else the Act's India Code page. */
+export const itemSource = (x: { act: string; source?: string }) => (x.source && x.source.startsWith('https://') ? x.source : actSource(x.act))
+/** Shown wherever a pack item's source link is shown. */
+export const AI_LABEL = 'AI-assisted, not reviewed by a lawyer'
 
 /** Exam facts, each tied to an official notice. Shown with the source link, never without. */
 export const EXAM = {

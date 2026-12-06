@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
-import { ACTS, UNITS, THRESHOLDS, SOURCES, EXAM, actSource, actName } from '../content'
+import { ACTS, UNITS, THRESHOLDS, SOURCES, EXAM, actSource, itemSource, actName, AI_LABEL } from '../content'
 import { useProgress } from '../lib/store'
 import { Ring, Src } from './ui'
 import { ListenButton } from './ListenButton'
@@ -29,8 +29,9 @@ export default function Syllabus() {
           <div className="flex items-start gap-3"><h3 className="font-display text-2xl flex-1">{u.title}</h3><ListenButton id={`unit-${u.id}`} text={[u.title, u.overview, ...u.keySections.flatMap(k => [k.section, k.title, ...k.ingredients]), 'Numbers to memorise.', ...u.thresholds, `Prosecution tip: ${u.tip}`, u.listen].join(' ')} /></div>
           <p className="mt-2 opacity-85 leading-relaxed">{u.overview}</p>
           <div className="mt-3 grid sm:grid-cols-2 gap-3">{u.keySections.map(k => <div key={k.section} className="rounded-2xl bg-ink/5 dark:bg-parchment/5 p-4"><p className="label text-brass-deep dark:text-brass">{k.section}</p><p className="font-semibold mt-1">{k.title}</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4 opacity-90">{k.ingredients.map(x => <li key={x}>{x}</li>)}</ul>{k.punishment && <p className="text-xs mt-2 opacity-75">{k.punishment}</p>}</div>)}</div>
-          <p className="label mt-4 opacity-75">Numbers to memorise</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4">{u.thresholds.map(x => <li key={x}>{x}</li>)}</ul>
+          {u.thresholds.length > 0 && <><p className="label mt-4 opacity-75">Numbers to memorise</p><ul className="mt-2 text-sm space-y-1 list-disc pl-4">{u.thresholds.map(x => <li key={x}>{x}</li>)}</ul></>}
           <p className="mt-3 text-sm rounded-2xl border border-brass/40 bg-brass/10 p-3"><strong>Prosecution tip:</strong> {u.tip}</p>
+          {u.source && <p className="mt-2 text-xs opacity-75"><Src href={itemSource(u)}>Official source</Src> · {AI_LABEL}</p>}
         </div>)}<p className="text-xs opacity-75"><Src href={actSource(a.id)}>Read {a.short} on India Code</Src></p></div>}
       </li> })}</ul></section>)}
     <section><h2 className="font-display text-3xl">Threshold matrix</h2><p className="text-sm opacity-80 mt-1">The numbers examiners like to swap. Filter by section, number or topic.</p>
