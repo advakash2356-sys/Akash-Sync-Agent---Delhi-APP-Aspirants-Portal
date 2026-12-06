@@ -1,4 +1,4 @@
-import { limited, json, enabled, validEmail, readBody, sameOrigin, API, auth } from './_lib'
+import { limited, json, enabled, validEmail, readBody, sameOrigin, API, auth } from './_lib.js'
 // One-click erasure: deletes the subscriber record at Buttondown (not just a flag).
 export async function POST(req: Request) {
   if (!enabled()) return json(503, { error: 'Exam updates are not open yet.' })
