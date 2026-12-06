@@ -59,14 +59,14 @@ export default function You() {
     <div className="card-surface p-5">
       <p className="font-semibold flex items-center gap-2"><KeyRound size={18} className="text-brass" aria-hidden />Your own Gemini key (optional)</p>
       <p className="text-sm opacity-80 mt-1">Adds "Explain deeper" on cards. The key is stored only in this browser and sent only to Google. This site has no server key. Get a free key from <Src href="https://aistudio.google.com/apikey">Google AI Studio</Src>.</p>
-      <form className="mt-3 flex gap-2" onSubmit={e => { e.preventDefault(); setKey(key); setSaved(!!key.trim()); emit({ type: 'toast', text: key.trim() ? 'Key saved in this browser.' : 'Key removed.' }) }}>
-        <input type="password" autoComplete="off" value={key} onChange={e => { setK(e.target.value); setSaved(false) }} placeholder="Paste your key" aria-label="Gemini API key" className="flex-1 rounded-full border border-ink/15 dark:border-parchment/20 bg-transparent px-4 min-h-11" />
+      <form className="mt-3 flex flex-wrap gap-2" onSubmit={e => { e.preventDefault(); setKey(key); setSaved(!!key.trim()); emit({ type: 'toast', text: key.trim() ? 'Key saved in this browser.' : 'Key removed.' }) }}>
+        <input type="password" autoComplete="off" value={key} onChange={e => { setK(e.target.value); setSaved(false) }} placeholder="Paste your key" aria-label="Gemini API key" className="flex-1 min-w-0 rounded-full border border-ink/15 dark:border-parchment/20 bg-transparent px-4 min-h-11" />
         <button className="btn-solid">{saved ? 'Saved' : 'Save'}</button>
         {getKey() && <button type="button" className="btn-ghost" onClick={() => { setKey(''); setK(''); setSaved(false) }}>Remove</button>}
       </form>
     </div>
     <ExamUpdates />
-    <div className="card-surface p-5 flex flex-wrap gap-2"><a className="btn-solid text-sm" href="#/progress">My progress, export and import</a><a className="btn-ghost text-sm" href="#/privacy">Privacy notice</a></div>
+    <div className="card-surface p-5 flex flex-wrap gap-2"><a className="btn-solid text-sm" href="#/progress">My progress, export and import</a><a className="btn-ghost text-sm" href="#/exams">Exams</a><a className="btn-ghost text-sm" href="#/privacy">Privacy notice</a><a className="btn-ghost text-sm" href="#/credits">Credits and licences</a></div>
     <div className="card-surface p-5 text-sm space-y-2"><p className="font-semibold flex items-center gap-2"><ShieldCheck size={18} className="text-brass" aria-hidden />Official sources</p><ul className="space-y-1.5">{SOURCES.map(x => <li key={x.u}><Src href={x.u}>{x.t}</Src></li>)}</ul></div>
     <div className="card-surface p-5"><button className="btn-ghost text-sm text-miss" onClick={() => { if (confirm('Reset all progress on this device? This cannot be undone.')) reset() }}><Trash2 size={16} aria-hidden />Reset my progress</button></div>
     <Disclaimer /><p className="text-xs opacity-75"><Credit /></p>

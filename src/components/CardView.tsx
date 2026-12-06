@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, X, Sparkles, Eye, ChevronDown, Lightbulb, AlertTriangle } from 'lucide-react'
 import type { Card } from '../lib/deck'
-import { actName } from '../content'
+import { actName, AI_LABEL } from '../content'
 import { useProgress } from '../lib/store'
 import { celebrate } from './Celebrate'
 import { haptic, tone } from '../lib/fx'
@@ -61,7 +61,7 @@ export function CardView({ card, onNext, onResult, compact = false, listenId }: 
       {card.kind !== 'rule' && <p className="leading-relaxed">{card.explain}</p>}
       {card.hook && <p className="flex gap-2"><Lightbulb size={16} className="text-brass shrink-0 mt-0.5" aria-hidden /><span><strong>Memory hook:</strong> {card.hook}</span></p>}
       {card.trap && <p className="flex gap-2"><AlertTriangle size={16} className="text-miss shrink-0 mt-0.5" aria-hidden /><span><strong>Watch for:</strong> {card.trap}</span></p>}
-      <p className="text-xs opacity-75">Ref: {card.ref} · <Src href={card.source}>Check the Bare Act on India Code</Src></p>
+      <p className="text-xs opacity-75">Ref: {card.ref} · <Src href={card.source}>Check the official text</Src> · {AI_LABEL}</p>
       <div className="flex flex-wrap gap-2">
         <ListenButton text={afterText} id={`${lid}-a`} label="Listen to the answer" />
         {getKey() ? <button className="btn-ghost text-sm min-h-10 px-4" disabled={deep.busy} onClick={askDeep}><Sparkles size={15} aria-hidden />{deep.busy ? 'Thinking…' : 'Explain deeper'}</button>

@@ -16,7 +16,7 @@ export const clampRate = (n: unknown, fallback = 1) => {
   return Math.min(1.2, Math.max(0.8, Math.round(x * 20) / 20))
 }
 
-/** Prefer a saved voice; otherwise en-IN, then hi-IN, then any English, then the first voice. */
+/** Prefer a saved voice; otherwise en-IN, then any English, then a Hindi voice as a last resort, then the first voice. */
 export function pickPreferredVoice(voices: VoiceInfo[], preferredName?: string | null): VoiceInfo | null {
   if (!voices.length) return null
   if (preferredName) {
@@ -26,8 +26,8 @@ export function pickPreferredVoice(voices: VoiceInfo[], preferredName?: string |
   const rank = (v: VoiceInfo) => {
     const l = v.lang.toLowerCase()
     if (l.startsWith('en-in')) return 0
-    if (l.startsWith('hi-in') || l === 'hi') return 1
-    if (l.startsWith('en')) return 2
+    if (l.startsWith('en')) return 1
+    if (l.startsWith('hi')) return 2
     return 3
   }
   return [...voices].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))[0]

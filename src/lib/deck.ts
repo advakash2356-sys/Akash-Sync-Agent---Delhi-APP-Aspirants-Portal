@@ -1,4 +1,4 @@
-import { QUESTIONS, THRESHOLDS, MAPPINGS, FACTS, INDIA_CODE, type Question } from '../content'
+import { QUESTIONS, THRESHOLDS, MAPPINGS, FACTS, actSource, itemSource, type Question } from '../content'
 import { interleave, type SrsMap } from './srs'
 
 export type Card = {
@@ -13,13 +13,13 @@ function choices(right: string, pool: string[], r: () => number) {
   const others = shuffle([...new Set(pool.filter(x => x !== right))], r).slice(0, 3)
   const opts = shuffle([right, ...others], r); return { options: opts, answer: opts.indexOf(right) }
 }
-export const qCard = (q: Question): Card => ({ id: q.id, act: q.act, kind: 'mcq', label: q.topic, prompt: q.q, options: q.options, answer: q.answer, explain: q.explain, hook: q.hook, trap: q.bridge, ref: q.ref, source: INDIA_CODE })
+export const qCard = (q: Question): Card => ({ id: q.id, act: q.act, kind: 'mcq', label: q.topic, prompt: q.q, options: q.options, answer: q.answer, explain: q.explain, hook: q.hook, trap: q.bridge, ref: q.ref, source: itemSource(q) })
 
 export function allCards(seed = 7): Card[] {
   const r = rng(seed)
-  const th = THRESHOLDS.map(t => ({ id: t.id, act: t.act, kind: 'threshold' as const, label: `${t.cat} · threshold`, prompt: `${t.section}: which number or limit applies?`, ...choices(t.metric, THRESHOLDS.map(x => x.metric), r), explain: t.rule, trap: t.trap, ref: `${t.section}, ${t.statute}`, source: INDIA_CODE }))
-  const mp = MAPPINGS.map(m => ({ id: m.id, act: m.act, kind: 'map' as const, label: 'Old code → new Sanhita', prompt: `${m.title}. ${m.old} is now found in:`, ...choices(m.new, MAPPINGS.filter(x => x.newStatute === m.newStatute).map(x => x.new), r), explain: m.change, trap: m.trap, hook: m.hook, ref: `${m.old} → ${m.new} (${m.newStatute})`, source: INDIA_CODE }))
-  const rules = FACTS.map(f => ({ id: f.id, act: f.act, kind: 'rule' as const, label: 'Rule to remember', prompt: f.title, reveal: f.rule, explain: f.rule, trap: f.trap, ref: f.title, source: INDIA_CODE }))
+  const th = THRESHOLDS.map(t => ({ id: t.id, act: t.act, kind: 'threshold' as const, label: `${t.cat} · threshold`, prompt: `${t.section}: which number or limit applies?`, ...choices(t.metric, THRESHOLDS.map(x => x.metric), r), explain: t.rule, trap: t.trap, ref: `${t.section}, ${t.statute}`, source: itemSource(t) }))
+  const mp = MAPPINGS.map(m => ({ id: m.id, act: m.act, kind: 'map' as const, label: 'Old code → new Sanhita', prompt: `${m.title}. ${m.old} is now found in:`, ...choices(m.new, MAPPINGS.filter(x => x.newStatute === m.newStatute).map(x => x.new), r), explain: m.change, trap: m.trap, hook: m.hook, ref: `${m.old} → ${m.new} (${m.newStatute})`, source: actSource(m.act) }))
+  const rules = FACTS.map(f => ({ id: f.id, act: f.act, kind: 'rule' as const, label: 'Rule to remember', prompt: f.title, reveal: f.rule, explain: f.rule, trap: f.trap, ref: f.title, source: itemSource(f) }))
   return [...QUESTIONS.map(qCard), ...th, ...mp, ...rules]
 }
 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Check, X } from 'lucide-react'
-import { MAPPINGS, THRESHOLDS, INDIA_CODE, actName } from '../content'
+import { MAPPINGS, THRESHOLDS, actSource, actName } from '../content'
 import { useProgress } from '../lib/store'
 import { interleave } from '../lib/srs'
 import { haptic, tone, confetti } from '../lib/fx'
@@ -44,7 +44,7 @@ export default function SpotWrong() {
       {said !== null && <div className="rise mt-5 text-sm space-y-2">
         <p className={`font-display text-xl ${ok ? 'text-win' : 'text-miss'}`}>{ok ? 'Good call.' : 'Not this time.'} The statement is {s.truth ? 'right' : 'wrong'}.</p>
         <p><strong>Correct:</strong> {s.fix}</p><p className="opacity-85">{s.why}</p>
-        <p className="text-xs opacity-75"><Src href={INDIA_CODE}>Check the Bare Act on India Code</Src></p>
+        <p className="text-xs opacity-75"><Src href={actSource(s.act)}>Check {actName(s.act)} on India Code</Src></p>
         <button className="btn-solid w-full mt-2" onClick={next}>{i + 1 === ROUND ? 'See score' : 'Next'}</button>
       </div>}
     </div>

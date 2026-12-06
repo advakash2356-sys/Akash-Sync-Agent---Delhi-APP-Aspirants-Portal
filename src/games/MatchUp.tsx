@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { THRESHOLDS, actName, INDIA_CODE } from '../content'
+import { THRESHOLDS, actName, actSource } from '../content'
 import { useProgress } from '../lib/store'
 import { interleave } from '../lib/srs'
 import { haptic, tone, confetti } from '../lib/fx'
@@ -46,6 +46,6 @@ export default function MatchUp() {
         <div className="space-y-3">{set.left.map(t => <button key={t.id} disabled={done.includes(t.id)} onClick={() => setSel(t.id)} aria-pressed={sel === t.id} className={`opt min-h-20 flex-col !gap-1 ${done.includes(t.id) ? 'opt-right opacity-60' : sel === t.id ? '!border-brass ring-2 ring-brass/50' : ''}`}><span className="label text-brass-deep dark:text-brass !text-[10px]">{actName(t.act)}</span><span className="font-semibold text-sm">{t.section}</span></button>)}</div>
         <div className="space-y-3">{set.right.map(t => <button key={t.id} disabled={done.includes(t.id)} onClick={() => tapRight(t.id)} className={`opt min-h-20 items-center justify-center text-center font-display text-lg ${done.includes(t.id) ? 'opt-right opacity-60' : ''} ${bad === t.id ? 'shake opt-wrong' : ''}`}>{t.metric}</button>)}</div>
       </div>}
-    {done.length > 0 && <ul className="mt-5 space-y-2 text-sm">{done.map(id => { const t = THRESHOLDS.find(x => x.id === id)!; return <li key={id} className="card-surface p-3 rise flex gap-2 items-start"><div className="flex-1"><strong>{t.section} · {t.metric}.</strong> {t.rule}</div><ListenButton compact id={`match-${id}`} text={`${t.section}. ${t.metric}. ${t.rule}. ${t.trap}`} /></li> })}<li className="text-xs opacity-75"><Src href={INDIA_CODE}>Check each section in the Bare Act on India Code</Src></li></ul>}
+    {done.length > 0 && <ul className="mt-5 space-y-2 text-sm">{done.map(id => { const t = THRESHOLDS.find(x => x.id === id)!; return <li key={id} className="card-surface p-3 rise flex gap-2 items-start"><div className="flex-1"><strong>{t.section} · {t.metric}.</strong> {t.rule}</div><ListenButton compact id={`match-${id}`} text={`${t.section}. ${t.metric}. ${t.rule}. ${t.trap}`} /></li> })}<li className="text-xs opacity-75">Check each section on India Code: {[...new Set(done.map(id => THRESHOLDS.find(x => x.id === id)!.act))].map((a, i) => <span key={a}>{i > 0 && ', '}<Src href={actSource(a)}>{actName(a)}</Src></span>)}</li></ul>}
   </GameFrame>
 }
