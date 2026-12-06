@@ -1,0 +1,2 @@
+/// <reference types="vite/client" />
+interface ImportMetaEnv { readonly VITE_EXAM_UPDATES?: string; readonly VITE_PRIVACY_CONTACT?: string }
