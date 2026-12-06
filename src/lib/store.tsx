@@ -23,8 +23,9 @@ export function parseBackup(text: string): Progress | string {
   if (text.length > 2_000_000) return 'That file is too large to be a progress backup.'
   let j: unknown; try { j = JSON.parse(text) } catch { return 'That file is not valid JSON.' }
   const root = (j && typeof j === 'object') ? j as Record<string, unknown> : null
-  // Older LexUp exports used app: "lexup". Those files still import.
-  if (root && 'app' in root && root.app !== 'lawsaab' && root.app !== 'lexup') return 'This is not a LawSaab Arc progress backup.'
+  // Older exports used app: "lexup" or "akash-sync-delhi-app" (the id on main). Those files still import.
+  const KNOWN_APPS = new Set(['lawsaab', 'lexup', 'akash-sync-delhi-app'])
+  if (root && 'app' in root && !KNOWN_APPS.has(String(root.app))) return 'This is not a LawSaab Arc progress backup.'
   const o = (root && 'progress' in root ? root.progress : j) as Record<string, unknown>
   if (!o || o.v !== 1) return 'This is not a LawSaab Arc progress backup.'
   const num = (x: unknown, d = 0) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : d)
