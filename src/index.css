@@ -45,5 +45,16 @@ body { @apply bg-paper text-ink font-sans antialiased dark:bg-ink dark:text-parc
 .kenburns { animation: kb 28s ease-in-out infinite alternate; }
 @keyframes flipin { from { opacity:0; transform: rotateX(-70deg) } to { opacity:1; transform:none } }
 .flipin { animation: flipin .45s ease-out both; transform-origin: top; }
+/* Themes: only tokens and motion change. Default = Courtroom Classic (tokens above). */
+:root[data-theme=power] { --color-ink:#070b16; --color-ink-2:#0e1528; --color-ink-3:#16203a; --color-parchment:#e8f1ff; --color-paper:#f3f7ff; --color-brass:#38bdf8; --color-brass-deep:#075985; --color-muted:#3b4a66; --font-display:"Inter Variable", system-ui, sans-serif; }
+:root[data-theme=glam] { --color-ink:#1a0f17; --color-ink-2:#26141f; --color-ink-3:#331b2a; --color-parchment:#fdf0f6; --color-paper:#fff6fa; --color-brass:#f9a8d4; --color-brass-deep:#9d174d; --color-muted:#6b4a5a; }
+:root[data-theme=focus] { --color-ink:#111315; --color-ink-2:#1a1d20; --color-ink-3:#23272b; --color-parchment:#e9ecef; --color-paper:#f7f8f9; --color-brass:#a7c4a0; --color-brass-deep:#3f5f3a; --color-muted:#4b5563; --font-display:"Inter Variable", system-ui, sans-serif; }
+:root[data-theme=power] .card-surface { box-shadow: 0 0 0 1px rgba(56,189,248,.18), 0 10px 40px -12px rgba(56,189,248,.35); }
+:root[data-theme=power] .pop { animation: pop .35s ease-out, glow 1s ease-out; }
+:root[data-theme=glam] .card-surface { box-shadow: 0 12px 40px -16px rgba(249,168,212,.45); }
+:root[data-theme=glam] .lucky::before { content:"✦"; position:absolute; top:-10px; right:18px; color:var(--color-brass); font-size:20px; animation: twinkle 1.6s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity:.3; transform:scale(.7) rotate(20deg) } }
+:root[data-theme=focus] .kenburns, :root[data-theme=focus] .lucky, :root[data-theme=focus] .pop, :root[data-theme=focus] .shake, :root[data-theme=focus] .floatup, :root[data-theme=focus] .rise { animation: none !important; }
+:root[data-theme=focus] .floatup { opacity: 0; }
 :focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } .feed { scroll-behavior: auto } }

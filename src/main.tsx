@@ -6,5 +6,7 @@ import '@fontsource-variable/inter'
 import './index.css'
 import App from './App'
 import { registerPWA } from './lib/pwa'
+import { startAnalytics } from './lib/analytics'
 registerPWA()
+startAnalytics()
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
