@@ -14,7 +14,7 @@ import { emit } from './Celebrate'
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, SVGRenderer])
 
-function Chart({ option, label }: { option: echarts.EChartsCoreOption; label: string }) {
+function Chart({ option, label, tall }: { option: echarts.EChartsCoreOption; label: string; tall?: boolean }) {
   const el = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!el.current) return
@@ -22,7 +22,7 @@ function Chart({ option, label }: { option: echarts.EChartsCoreOption; label: st
     const ro = new ResizeObserver(() => c.resize()); ro.observe(el.current)
     return () => { ro.disconnect(); c.dispose() }
   }, [option])
-  return <div ref={el} className="w-full h-64" role="img" aria-label={label} />
+  return <div ref={el} className={`w-full ${tall ? 'h-[26rem]' : 'h-64'}`} role="img" aria-label={label} />
 }
 
 export default function Progress() {
@@ -44,7 +44,7 @@ export default function Progress() {
   const accuracy = useMemo(() => ({
     tooltip: {}, grid: { left: 110, right: 24, top: 8, bottom: 24 },
     xAxis: { type: 'value', max: 100, axisLabel: { color: fg, formatter: '{value}%' }, splitLine: { lineStyle: { color: grid } } },
-    yAxis: { type: 'category', data: acts.map(x => x.a.short), axisLabel: { color: fg }, inverse: true },
+    yAxis: { type: 'category', data: acts.map(x => x.a.short), axisLabel: { color: fg, interval: 0, width: 100, overflow: 'break' }, inverse: true },
     series: [{ type: 'bar', data: acts.map(x => ({ value: x.pct ?? 0, itemStyle: { color: x.pct === null ? grid : x.pct >= 70 ? '#34d399' : x.pct >= 40 ? '#d4a24c' : '#fb7185' } })), barMaxWidth: 14 }],
   }), [p.srs, fg, grid]) // eslint-disable-line
   const doExport = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportBackup(p)], { type: 'application/json' })); a.download = `lawsaab-progress-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }
@@ -60,7 +60,7 @@ export default function Progress() {
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">{stat('Level', levelFromXP(p.xp))}{stat('XP', p.xp.toLocaleString('en-IN'))}{stat('Day streak', liveStreak(p.streak))}{stat('Best streak', p.streak.best)}{stat('Cards mastered', mastered(p.srs))}{stat('Due now', dueIds(p.srs).length)}</div>
     <div className="card-surface p-5"><p className="label opacity-75">Last 14 days</p><Chart option={daily} label="Cards answered and correct per day for the last 14 days" /></div>
     <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4">
-      <div className="card-surface p-5"><p className="label opacity-75">Accuracy by syllabus head</p><Chart option={accuracy} label="Accuracy percentage for each Act" /></div>
+      <div className="card-surface p-5"><p className="label opacity-75">Accuracy by syllabus head</p><Chart option={accuracy} label="Accuracy percentage for each Act" tall /></div>
       <div className="card-surface p-5"><p className="label opacity-75">Weak topics</p>{weak.length ? <ul className="mt-3 space-y-3">{weak.map(w => <li key={w.a.id}><p className="font-semibold">{w.a.full}</p><p className="text-sm opacity-80">{w.pct}% over {w.n} answers</p></li>)}</ul> : <p className="mt-3 text-sm opacity-80">Answer a few more cards and your weakest Acts will show here.</p>}
         <a href="#/games/boss" className="btn-solid mt-4 w-full">Fight today's boss on these</a>
         <p className="text-xs opacity-75 mt-4">{p.answered} answered · {p.answered ? Math.round((p.correct / p.answered) * 100) : 0}% correct · best combo {p.bestCombo}</p></div>

@@ -27,7 +27,7 @@ export default function Feed() {
   const [deck, setDeck] = useState<(Card & { key: string })[]>(() => buildFeed(first.current).map(c => ({ ...c, key: c.id })))
   const box = useRef<HTMLDivElement>(null)
   const snap = useRef(0)
-  const next = useCallback((i: number) => { stopSpeech(); const el = box.current?.children[i + 1] as HTMLElement | undefined; el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [])
+  const next = useCallback((i: number) => { stopSpeech(); const el = box.current?.children[i + 1] as HTMLElement | undefined; if (el && box.current) box.current.scrollTo({ top: el.offsetTop, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [])
   const onScroll = () => {
     const el = box.current; if (!el) return
     const i = Math.round(el.scrollTop / Math.max(1, el.clientHeight))
@@ -36,9 +36,10 @@ export default function Feed() {
   }
   useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.key === 'j' || e.key === 'PageDown') && box.current) { box.current.scrollBy({ top: box.current.clientHeight }); e.preventDefault() } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [])
   const isNew = useRef(p.answered === 0).current
-  return <div className="relative h-full">
-    <div className="absolute top-3 inset-x-0 z-20 flex justify-center px-3 pointer-events-none"><div className="pointer-events-auto"><Hud /></div></div>
-    <div ref={box} className="feed" onScroll={onScroll}>
+  return <div className="h-full flex flex-col">
+    {/* HUD sits above the feed, not over it, so it never covers card text when a long card scrolls. */}
+    <div className="shrink-0 flex justify-center px-3 pt-3 pb-1"><Hud /></div>
+    <div ref={box} className="feed flex-1 min-h-0" onScroll={onScroll}>
       {isNew && <section className="snap relative overflow-x-hidden overflow-y-auto bg-ink text-parchment grain flex items-end">
         <picture><source srcSet="/hero.webp" type="image/webp" /><img src="/hero.jpg" alt="" fetchPriority="high" className="kenburns absolute inset-0 w-full h-full object-cover object-[70%_center] opacity-70" /></picture>
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
@@ -51,7 +52,7 @@ export default function Feed() {
           <Privacy className="mt-5 text-parchment/85" /><Disclaimer className="mt-2 !text-parchment/70" /><p className="text-xs mt-2 text-parchment/70"><Credit /></p>
         </div>
       </section>}
-      {deck.map((c, i) => <section key={c.key} className="snap flex flex-col items-center px-4 pt-16 pb-6 overflow-y-auto">
+      {deck.map((c, i) => <section key={c.key} className="snap flex flex-col items-center px-4 pt-3 pb-6 overflow-y-auto">
         <CardView card={c} listenId={c.key} onNext={() => next(i + (isNew ? 1 : 0))} />
       </section>)}
     </div>
