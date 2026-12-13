@@ -32,6 +32,6 @@ export default function Mock() {
         return <button key={i} role="radio" aria-checked={ans[q.id] === i} disabled={done} onClick={() => setAns(a => a[q.id] === i ? (({ [q.id]: _, ...r }) => r)(a) : { ...a, [q.id]: i })} className={`opt ${st}`}><span className="font-bold text-brass-deep dark:text-brass">{'ABCD'[i]}</span>{o}</button> })}</div>
       {done && <p className="text-sm mt-3 opacity-85">{q.explain} <span className="opacity-70">Ref: {q.ref}</span></p>}
     </li>)}</ol>
-    {!done && <button className="btn-solid w-full mt-5 sticky bottom-20 md:bottom-4" onClick={submit}>Submit paper</button>}
+    {!done && <button className="btn-solid w-full mt-5" onClick={submit}>Submit paper</button>}
   </GameFrame>
 }

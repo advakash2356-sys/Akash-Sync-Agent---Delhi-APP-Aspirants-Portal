@@ -25,7 +25,8 @@ export default function Today() {
   const due = dueIds(p.srs); const lvl = levelFromXP(p.xp); const streak = liveStreak(p.streak)
   const week = weekDays(); const weekCount = week.reduce((s, d) => s + (p.week[d] ?? 0), 0)
   const todayCount = p.daily.day === dayKey() ? p.daily.count : 0
-  const days = Math.max(0, Math.ceil((Date.parse(EXAM.dateISO) - Date.now()) / 86400000))
+  const [now] = useState(() => Date.now())
+  const days = Math.max(0, Math.ceil((Date.parse(EXAM.dateISO) - now) / 86400000))
   const byAct = ACTS.map(a => { const ids = allCards().filter(c => c.act === a.id).map(c => c.id); let r = 0, n = 0; ids.forEach(id => { const c = p.srs[id]; if (c) { r += c.right; n += c.right + c.wrong } }); return { a, n, pct: n ? Math.round((r / n) * 100) : null, total: ids.length } }).filter(x => x.total > 0)
   if (reviewing) return <div className="max-w-xl mx-auto px-4 py-6"><Review ids={reviewing} onDone={() => setReviewing(null)} /></div>
   return <div className="max-w-5xl mx-auto px-4 py-6 space-y-5">

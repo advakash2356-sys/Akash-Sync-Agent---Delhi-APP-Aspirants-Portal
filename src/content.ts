@@ -9,7 +9,9 @@ export type Unit = { id: string; act: string; title: string; subject: string; ov
 
 export const ACTS = data.acts as Act[]
 export const UNITS = data.units as Unit[]
-export const QUESTIONS = data.questions as Question[]
+/** Pack explanations number options from 0 ("Option 0 is wrong"); the buttons show A-D, so relabel at the source. */
+export const optionLetters = (s: string) => s.replace(/\b(Options?\s+\(?)([0-3]\)?(?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)\(?[0-3]\)?)*)/g, (_m, head: string, list: string) => head + list.replace(/[0-3]/g, d => 'ABCD'[+d]))
+export const QUESTIONS = (data.questions as Question[]).map(q => ({ ...q, explain: optionLetters(q.explain) }))
 export const THRESHOLDS = data.thresholds as Threshold[]
 export const MAPPINGS = data.mappings as Mapping[]
 export const FACTS = data.facts as Fact[]

@@ -23,6 +23,10 @@ This app merges the earlier AI Studio portal and Delhi-APP-Exam-Prep into one.
 - **Exam-pack importer (owner tool, hidden unless `VITE_OWNER_TOOLS=on`, on `#/exams`):** paste the 3-pass Gemini research JSON (or the merged pack). It validates in the browser (4 options, answer 0 to 3, heads match the syllabus, https source on every item, no duplicates), maps to the shapes in `src/data/content.json` and offers a download. Packs are labelled "AI-assisted, not reviewed by a lawyer"; nothing is stored or published automatically.
 - **No account, no server.** Progress lives in the browser's localStorage. "Explain deeper" uses the student's **own** Gemini key, stored only in their browser and sent only to Google.
 
+## Data notes
+- **Hidden syllabus cards (20):** the Syllabus shows a section card only when the unit notes have text for it. 20 of the 188 key sections have none yet and are hidden, not shown empty: cp-u4 s.104-114 and s.132; cp-u5 s.258; cp-u6 s.69A; cp-u7 s.2(c) and s.20; cp-u9 s.7, 11, 13 and 14; cp-u10 s.9, 17 and 19; cp-u11 s.2(1)(u) and s.43; cp-u12 s.4C; cp-u13 s.2; cp-u16 s.148, 172 and 182. In dev (`npm run dev`) the browser console logs the count and the list; a test pins it at 20, so adding notes means updating this list.
+- **Answer positions:** MCQ options are stored in a fixed, seeded shuffle so the correct letter is spread A to D (52/52/51/51 of 206). A test fails if any letter goes above 35%.
+
 ## Develop
 ```bash
 npm i
