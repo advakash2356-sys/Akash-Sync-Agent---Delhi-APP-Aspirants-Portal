@@ -1,15 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { ACTS, UNITS, THRESHOLDS, SOURCES, EXAM, actSource, itemSource, actName, AI_LABEL } from '../content'
 import { useProgress } from '../lib/store'
 import { Ring, Src } from './ui'
 import { ListenButton } from './ListenButton'
-import { sectionBody } from '../lib/notes'
+import { sectionBody, hiddenSections } from '../lib/notes'
 
 export default function Syllabus() {
   const { p, update } = useProgress()
   const [open, setOpen] = useState<string | null>(null)
   const [q, setQ] = useState('')
+  useEffect(() => { if (import.meta.env.DEV) { const h = hiddenSections(UNITS); console.info(`[syllabus] ${h.length} section cards hidden (no unit-note text cites them): ${h.map(x => x.unit + ' ' + x.section).join('; ')}`) } }, [])
   const toggle = (id: string) => update(o => ({ ...o, syllabus: o.syllabus.includes(id) ? o.syllabus.filter(x => x !== id) : [...o.syllabus, id] }))
   const official = ACTS.filter(a => a.tier <= 3)
   const tiers = [...new Set(ACTS.map(a => a.tierName))]
@@ -37,8 +38,8 @@ export default function Syllabus() {
       </li> })}</ul></section>)}
     <section><h2 className="font-display text-3xl">Threshold matrix</h2><p className="text-sm opacity-80 mt-1">The numbers examiners like to swap. Filter by section, number or topic.</p>
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter, e.g. bail, 7 years, PMLA" aria-label="Filter thresholds" className="mt-3 w-full rounded-full border border-ink/15 dark:border-parchment/20 bg-transparent px-5 min-h-11" />
-      <div className="mt-3 overflow-x-auto card-surface"><table className="w-full text-sm table-fixed sm:table-auto max-sm:[&_td]:px-2 max-sm:[&_th]:px-2 max-sm:[&_td]:[overflow-wrap:anywhere]"><thead><tr className="text-left label opacity-75"><th className="p-3">Section</th><th className="p-3">Number</th><th className="p-3">Rule</th><th className="p-3 hidden md:table-cell">Trap</th></tr></thead>
-        <tbody>{rows.map(t => <tr key={t.id} className="border-t border-ink/10 dark:border-parchment/10 align-top"><td className="p-3 font-semibold break-words">{t.section}<div className="text-xs font-normal opacity-60">{actName(t.act)}</div></td><td className="p-3 font-display text-lg break-words text-brass-deep dark:text-brass">{t.metric}</td><td className="p-3">{t.rule}</td><td className="p-3 hidden md:table-cell opacity-80">{t.trap}</td></tr>)}</tbody></table></div></section>
+      <div className="mt-3 overflow-x-auto card-surface"><table className="w-full text-sm table-fixed sm:table-auto max-sm:[&_td]:px-2 max-sm:[&_th]:px-2 max-sm:[&_td]:[overflow-wrap:anywhere]"><thead><tr className="text-left label opacity-75"><th className="p-3">Section</th><th className="p-3">Number</th><th className="p-3">Rule</th><th className="p-3 hidden lg:table-cell">Trap</th></tr></thead>
+        <tbody>{rows.map(t => <tr key={t.id} className="border-t border-ink/10 dark:border-parchment/10 align-top"><td className="p-3 font-semibold break-words">{t.section}<div className="text-xs font-normal opacity-60">{actName(t.act)}</div></td><td className="p-3 font-display text-lg break-words text-brass-deep dark:text-brass">{t.metric}</td><td className="p-3">{t.rule}<p className="lg:hidden mt-1.5 text-xs opacity-75"><span className="font-semibold">Trap:</span> {t.trap}</p></td><td className="p-3 hidden lg:table-cell opacity-80">{t.trap}</td></tr>)}</tbody></table></div></section>
     <section className="card-surface p-5"><h2 className="label text-brass-deep dark:text-brass">What UPSC has said</h2><ul className="mt-3 grid sm:grid-cols-2 gap-3">{EXAM.facts.map(f => <li key={f.k}><p className="font-display text-3xl">{f.k}</p><p className="text-sm">{f.v}</p><p className="text-xs opacity-70 mt-1">Source: <Src href={f.u}>{f.src}</Src></p></li>)}</ul></section>
   </div>
 }

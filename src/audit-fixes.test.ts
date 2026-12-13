@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { QUESTIONS, UNITS } from './content'
 import { optionLetters } from './content'
-import { sectionBody } from './lib/notes'
+import { sectionBody, hiddenSections } from './lib/notes'
+import { parseBackup, MAX_XP } from './lib/store'
 
 describe('audit fixes (Dec 2026)', () => {
   it('explanations label options A-D, never 0-3', () => {
@@ -35,5 +36,32 @@ describe('audit fixes (Dec 2026)', () => {
   it('Speed Recall shows the full explanation (no mid-word cut)', () => {
     const src = readFileSync(new URL('./games/SpeedRecall.tsx', import.meta.url), 'utf8')
     expect(src).not.toMatch(/explain\.slice/)
+  })
+})
+
+describe('review round 2 (Dec 2026)', () => {
+  it('correct answers are spread across A-D (no letter above 35%)', () => {
+    const n = [0, 0, 0, 0]; for (const q of QUESTIONS) n[q.answer]++
+    for (const c of n) expect(c / QUESTIONS.length).toBeLessThanOrEqual(0.35)
+    for (const c of n) expect(c / QUESTIONS.length).toBeGreaterThanOrEqual(0.15)
+  })
+  it('"Option X is correct" in an explanation names the answer letter', () => {
+    for (const q of QUESTIONS) { const m = q.explain.match(/Option ([A-D]) is (?:the )?correct/); if (m) expect('ABCD'.indexOf(m[1]), q.id).toBe(q.answer) }
+  })
+  it('citation fixes: cp-q117, cp-q51, cp-q39', () => {
+    const by = (id: string) => QUESTIONS.find(q => q.id === id)!
+    expect(by('cp-q117').ref).toMatch(/Proviso to Section 356\(1\)/)
+    expect(by('cp-q117').explain).toMatch(/proviso to Section 356\(1\)/)
+    expect(by('cp-q51').explain).not.toMatch(/Section 5\(4\)/)
+    expect(by('cp-q51').explain).toMatch(/5\(6\)\(b\)/)
+    expect(by('cp-q39').options[by('cp-q39').answer]).not.toMatch(/private complainant/i)
+  })
+  it('backup import clamps xp', () => {
+    const r = parseBackup(JSON.stringify({ app: 'lawsaab', progress: { v: 1, xp: 1e15 } }))
+    expect(typeof r === 'string' ? r : r.xp).toBe(MAX_XP)
+  })
+  it('hidden syllabus cards are counted (README lists 20)', () => {
+    expect(hiddenSections(UNITS)).toHaveLength(20)
+    expect(readFileSync('README.md', 'utf8')).toMatch(/Hidden syllabus cards \(20\)/)
   })
 })

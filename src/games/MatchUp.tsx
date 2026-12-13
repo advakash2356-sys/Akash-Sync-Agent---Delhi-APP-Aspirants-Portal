@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { THRESHOLDS, actName, actSource } from '../content'
 import { useProgress } from '../lib/store'
 import { interleave } from '../lib/srs'
@@ -10,14 +10,14 @@ import { stopSpeech } from '../lib/speech'
 import { GameFrame, Result } from './common'
 
 const PAIRS = 5
+const makeSet = (srs: ReturnType<typeof useProgress>['p']['srs']) => {
+  const ranked = [...THRESHOLDS].sort((a, b) => (srs[a.id]?.due ?? 0) - (srs[b.id]?.due ?? 0) || Math.random() - 0.5)
+  const pick = interleave(ranked, t => t.act).filter((t, i, a) => a.findIndex(x => x.metric === t.metric) === i).slice(0, PAIRS)
+  return { left: pick, right: [...pick].sort(() => Math.random() - 0.5) }
+}
 export default function MatchUp() {
   const { p, answer, update } = useProgress()
-  const [round, setRound] = useState(0)
-  const set = useMemo(() => {
-    const ranked = [...THRESHOLDS].sort((a, b) => (p.srs[a.id]?.due ?? 0) - (p.srs[b.id]?.due ?? 0) || Math.random() - 0.5)
-    const pick = interleave(ranked, t => t.act).filter((t, i, a) => a.findIndex(x => x.metric === t.metric) === i).slice(0, PAIRS)
-    return { left: pick, right: [...pick].sort(() => Math.random() - 0.5) }
-  }, [round])
+  const [set, setSet] = useState(() => makeSet(p.srs))
   const [sel, setSel] = useState<string | null>(null)
   const [selR, setSelR] = useState<string | null>(null) // right card picked before a left card
   const [done, setDone] = useState<string[]>([])
@@ -45,7 +45,7 @@ export default function MatchUp() {
     if (!sel) { setSelR(r => r === id ? null : id); return } // allow right-then-left pairing
     pair(sel, id)
   }
-  const again = () => { stopSpeech(); setRound(r => r + 1); setDone([]); setMissed([]); setSel(null); setSelR(null); setStart(Date.now()); setSecs(0) }
+  const again = () => { stopSpeech(); setSet(makeSet(p.srs)); setDone([]); setMissed([]); setSel(null); setSelR(null); setStart(Date.now()); setSecs(0) }
   return <GameFrame title="Match-Up" sub="Pair each section with its number or limit. Misses come back sooner." right={<span className="tabular-nums font-semibold">{secs}s</span>}>
     {finished ? <Result big={`${secs}s`} line={missed.length ? `${missed.length} miss${missed.length > 1 ? 'es' : ''}. Those pairs are scheduled for review tomorrow.` : 'Perfect board. No misses.'}>
       <button className="btn-solid" onClick={again}>New board</button><a className="btn-ghost" href="#/games">All games</a></Result>

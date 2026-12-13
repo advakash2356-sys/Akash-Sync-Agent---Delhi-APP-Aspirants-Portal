@@ -4,6 +4,7 @@ import { review, mastered, pruneStaleSrs, type SrsMap } from './srs'
 import { touchStreak, dayKey, xpForAnswer, levelFromXP, earnedBadges, liveStreak, type Streak } from './game'
 
 export const DAILY_GOAL = 5
+export const MAX_XP = 1_000_000 // a restored backup can't claim more than this
 export type Day = { n: number; c: number; xp: number }
 export type Theme = 'classic' | 'power' | 'glam' | 'focus'
 export const THEMES: Theme[] = ['classic', 'power', 'glam', 'focus']
@@ -45,7 +46,7 @@ export function parseBackup(text: string): Progress | string {
   const s = (o.streak ?? {}) as Record<string, unknown>; const st = (o.settings ?? {}) as Record<string, unknown>
   const strs = (x: unknown) => (Array.isArray(x) ? x.filter(v => typeof v === 'string' && v.length < 40) : []) as string[]
   const bool = (x: unknown, d: boolean) => (typeof x === 'boolean' ? x : d)
-  return { ...f, xp: num(o.xp), srs, answered: num(o.answered), correct: num(o.correct), combo: 0, bestCombo: num(o.bestCombo), bossWins: num(o.bossWins), perfectMatch: num(o.perfectMatch), acts: strs(o.acts), badges: strs(o.badges), syllabus: strs(o.syllabus), best: { match: num((o.best as Record<string, unknown>)?.match, 999), speed: num((o.best as Record<string, unknown>)?.speed) },
+  return { ...f, xp: Math.min(MAX_XP, num(o.xp)), srs, answered: num(o.answered), correct: num(o.correct), combo: 0, bestCombo: num(o.bestCombo), bossWins: num(o.bossWins), perfectMatch: num(o.perfectMatch), acts: strs(o.acts), badges: strs(o.badges), syllabus: strs(o.syllabus), best: { match: num((o.best as Record<string, unknown>)?.match, 999), speed: num((o.best as Record<string, unknown>)?.speed) },
     streak: { count: num(s.count), best: num(s.best), lastDay: typeof s.lastDay === 'string' && isDay(s.lastDay) ? s.lastDay : null, freezes: Math.min(1, num(s.freezes, 1)) },
     week: rec(o.week, v => num(v)), days: rec(o.days, v => ({ n: num((v as Record<string, unknown>).n), c: num((v as Record<string, unknown>).c), xp: num((v as Record<string, unknown>).xp) })),
     settings: { sound: bool(st.sound, false), haptics: bool(st.haptics, true), dark: bool(st.dark, true), reminder: false, theme: THEMES.includes(st.theme as Theme) ? st.theme as Theme : 'classic', autoRead: bool(st.autoRead, false), voiceName: typeof st.voiceName === 'string' && st.voiceName.length < 80 ? st.voiceName : '', speechRate: typeof st.speechRate === 'number' ? Math.min(1.2, Math.max(0.8, st.speechRate)) : 1 } }

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Sitemap: https://delhi-app-aspirants-portal-by-asa.vercel.app/sitemap.xml

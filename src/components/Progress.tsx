@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Download, Upload, TrendingUp } from 'lucide-react'
-import * as echarts from 'echarts/core'
-import { BarChart, LineChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
-import { SVGRenderer } from 'echarts/renderers'
+import type { EChartsCoreOption } from 'echarts/core'
 import { useProgress, parseBackup, exportBackup } from '../lib/store'
 import { dueIds, mastered } from '../lib/srs'
 import { liveStreak, levelFromXP, dayKey } from '../lib/game'
@@ -12,15 +9,19 @@ import { ACTS } from '../content'
 import { reducedMotion } from '../lib/fx'
 import { emit } from './Celebrate'
 
-echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, SVGRenderer])
-
-function Chart({ option, label, tall }: { option: echarts.EChartsCoreOption; label: string; tall?: boolean }) {
+// ECharts is fetched only when a chart mounts (its own chunk), and the option can depend on the chart width.
+function Chart({ option, label, tall }: { option: (w: number) => EChartsCoreOption; label: string; tall?: boolean }) {
   const el = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (!el.current) return
-    const c = echarts.init(el.current, undefined, { renderer: 'svg' }); c.setOption({ animation: !reducedMotion(), ...option })
-    const ro = new ResizeObserver(() => c.resize()); ro.observe(el.current)
-    return () => { ro.disconnect(); c.dispose() }
+    const node = el.current; if (!node) return
+    let dead = false; let stop = () => {}
+    import('../lib/charts').then(({ echarts }) => {
+      if (dead) return
+      const c = echarts.init(node, undefined, { renderer: 'svg' }); c.setOption({ animation: !reducedMotion(), ...option(node.clientWidth) })
+      const ro = new ResizeObserver(() => { c.resize(); c.setOption({ animation: false, ...option(node.clientWidth) }) }); ro.observe(node)
+      stop = () => { ro.disconnect(); c.dispose() }
+    })
+    return () => { dead = true; stop() }
   }, [option])
   return <div ref={el} className={`w-full ${tall ? 'h-[26rem]' : 'h-64'}`} role="img" aria-label={label} />
 }
@@ -30,21 +31,22 @@ export default function Progress() {
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const dark = p.settings.dark; const fg = dark ? '#f4eee2' : '#0f0d0b'; const grid = dark ? 'rgba(244,238,226,.12)' : 'rgba(15,13,11,.1)'
-  const last14 = Array.from({ length: 14 }, (_, i) => dayKey(Date.now() - (13 - i) * 86400000))
+  const [now] = useState(() => Date.now())
+  const last14 = Array.from({ length: 14 }, (_, i) => dayKey(now - (13 - i) * 86400000))
   const cards = useMemo(() => allCards(), [])
   const acts = ACTS.map(a => { let r = 0, n = 0; cards.filter(c => c.act === a.id).forEach(c => { const s = p.srs[c.id]; if (s) { r += s.right; n += s.right + s.wrong } }); return { a, n, pct: n ? Math.round((r / n) * 100) : null } }).filter(x => cards.some(c => c.act === x.a.id))
   const weak = acts.filter(x => x.pct !== null && x.n >= 2).sort((a, b) => a.pct! - b.pct!).slice(0, 3)
-  const daily = useMemo(() => ({
+  const daily = useMemo(() => () => ({
     tooltip: { trigger: 'axis' }, legend: { textStyle: { color: fg }, top: 0 }, grid: { left: 36, right: 12, top: 32, bottom: 28 },
     xAxis: { type: 'category', data: last14.map(d => d.slice(5)), axisLabel: { color: fg }, axisLine: { lineStyle: { color: grid } } },
     yAxis: { type: 'value', minInterval: 1, axisLabel: { color: fg }, splitLine: { lineStyle: { color: grid } } },
     series: [{ name: 'Cards', type: 'bar', data: last14.map(d => p.days[d]?.n ?? p.week[d] ?? 0), itemStyle: { color: '#d4a24c', borderRadius: [4, 4, 0, 0] } },
       { name: 'Correct', type: 'line', smooth: true, data: last14.map(d => p.days[d]?.c ?? 0), itemStyle: { color: '#34d399' } }],
   }), [p.days, p.week, fg, grid]) // eslint-disable-line
-  const accuracy = useMemo(() => ({
-    tooltip: {}, grid: { left: 110, right: 24, top: 8, bottom: 24 },
-    xAxis: { type: 'value', max: 100, axisLabel: { color: fg, formatter: '{value}%' }, splitLine: { lineStyle: { color: grid } } },
-    yAxis: { type: 'category', data: acts.map(x => x.a.short), axisLabel: { color: fg, interval: 0, width: 100, overflow: 'break' }, inverse: true },
+  const accuracy = useMemo(() => (w: number) => ({
+    tooltip: {}, grid: { left: w < 400 ? 84 : 110, right: 24, top: 8, bottom: 24 },
+    xAxis: { type: 'value', min: 0, max: 100, interval: w < 400 ? 50 : 25, axisLabel: { color: fg, formatter: '{value}%', hideOverlap: true, showMaxLabel: true }, splitLine: { lineStyle: { color: grid } } },
+    yAxis: { type: 'category', data: acts.map(x => x.a.short), axisLabel: { color: fg, interval: 0, width: w < 400 ? 76 : 100, overflow: 'break' }, inverse: true },
     series: [{ type: 'bar', data: acts.map(x => ({ value: x.pct ?? 0, itemStyle: { color: x.pct === null ? grid : x.pct >= 70 ? '#34d399' : x.pct >= 40 ? '#d4a24c' : '#fb7185' } })), barMaxWidth: 14 }],
   }), [p.srs, fg, grid]) // eslint-disable-line
   const doExport = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportBackup(p)], { type: 'application/json' })); a.download = `lawsaab-progress-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }

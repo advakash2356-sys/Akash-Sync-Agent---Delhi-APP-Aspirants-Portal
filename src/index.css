@@ -12,8 +12,9 @@
   --color-brass-deep: #7a4f0e;
   --color-muted: #5c544b;
   --color-win: #34d399;
-  --color-miss: #fb7185;
+  --color-miss: #be123c; /* rose-700: 6.6:1 on the light surface */
 }
+.dark { --color-miss: #fb7185; }
 html, body, #root { height: 100%; }
 body { @apply bg-paper text-ink font-sans antialiased dark:bg-ink dark:text-parchment; -webkit-tap-highlight-color: transparent; }
 .grain::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay;

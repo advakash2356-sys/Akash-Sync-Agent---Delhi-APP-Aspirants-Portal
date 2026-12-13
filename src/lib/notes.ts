@@ -77,3 +77,6 @@ export function sectionBody(u: Unit, k: KeySection): string[] {
   const hits = sentences(u.overview).filter(s => mentions(k.section, s))
   return hits.length ? hits : sentences(u.tip ?? '').filter(s => mentions(k.section, s))
 }
+
+/** Section cards the Syllabus hides because no text in the unit notes cites them (see README, Data notes). */
+export const hiddenSections = (units: Unit[]) => units.flatMap(u => u.keySections.filter(k => sectionBody(u, k).length === 0).map(k => ({ unit: u.id, section: k.section })))
